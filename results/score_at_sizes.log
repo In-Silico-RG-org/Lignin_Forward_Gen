@@ -1,0 +1,12 @@
+N 240  chain-start rate scaled     chi2 181.5
+N 240  chain-start rate not scaled chi2 203.1
+N 180  chain-start rate scaled     chi2 176.0
+N 180  chain-start rate not scaled chi2 184.0
+N 120  chain-start rate scaled     chi2 172.1
+N 120  chain-start rate not scaled chi2 172.1
+N  90  chain-start rate scaled     chi2 188.1
+N  90  chain-start rate not scaled chi2 192.8
+N  60  chain-start rate scaled     chi2 193.0
+N  60  chain-start rate not scaled chi2 267.3
+N  40  chain-start rate scaled     chi2 200.8
+N  40  chain-start rate not scaled chi2 460.0

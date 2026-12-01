@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-balakshin2016_redalder.log",
+ "_held_out": [
+  "balakshin2016_redalder"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 183.52359746107373,
+ "k_bo4": 8.0,
+ "k_b5": 2.1825074366441717,
+ "k_b1": 0.5410268135585488,
+ "k_bb": 28.209334963501743,
+ "k_55": 0.6401251825665196,
+ "k_4o5": 0.17326855712327166,
+ "k_bo4_nuc": 1.763151390014887,
+ "k_nuc": 5.59088517319153
+}

@@ -1,0 +1,14 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_seednuc.log",
+ "_held_out": [],
+ "_source_weighted": true,
+ "_chi2_eval": 187.2082876203601,
+ "k_bo4": 8.0,
+ "k_b5": 2.2200427014373134,
+ "k_b1": 0.47234593539197545,
+ "k_bb": 32.19077413669516,
+ "k_55": 0.6433813158876667,
+ "k_4o5": 0.21214747355040542,
+ "k_bo4_nuc": 1.3447900206576753,
+ "k_nuc": 5.087473582933337
+}

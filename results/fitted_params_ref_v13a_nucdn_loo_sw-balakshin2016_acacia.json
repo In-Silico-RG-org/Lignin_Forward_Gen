@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-balakshin2016_acacia.log",
+ "_held_out": [
+  "balakshin2016_acacia"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 182.988687398399,
+ "k_bo4": 8.0,
+ "k_b5": 2.182458204164156,
+ "k_b1": 0.5392937578454778,
+ "k_bb": 29.313168153440024,
+ "k_55": 0.6517102973904848,
+ "k_4o5": 0.17451568126612466,
+ "k_bo4_nuc": 1.66012936790333,
+ "k_nuc": 5.561712942807412
+}

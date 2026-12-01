@@ -190,6 +190,7 @@ DEFAULT_PARAMS = {
     # bisCA biphenyl). Rate is taken constant because the standing monomer pool is
     # held constant, so [M]^2 is too. Default 0 = the published front-loaded model.
     "k_nuc": 0.0,
+    "nuc_ref_size": 120.0,   # size at which k_nuc was fitted; the rate scales as n_target / this
     # ---- oligomer beta-beta: re-radicalised chain-end resinols ----------------
     # The beta-beta ceiling may be self-inflicted rather than chemical: the model
     # lets only FREE MONOMERS carry a live beta radical (so beta-beta is monomer-
@@ -529,7 +530,9 @@ class MiniForwardKMC:
             props["ao4"] = p["k_ao4"] * len(pairs["ao4"])
         # continuous nucleation: needs room for two more monomers
         if p.get("k_nuc", 0.0) > 0.0 and self.n_introduced + 2 <= self.n_target:
-            props["nuc"] = p["k_nuc"]
+            # chain starts are a property of the whole simulated system: twice the monomers give
+            # twice the meetings. Factor 1 at the calibration size, N = 120.
+            props["nuc"] = p["k_nuc"] * self.n_target / p.get("nuc_ref_size", 120.0)
 
         total = sum(props.values())
         if total <= 0:

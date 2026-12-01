@@ -1,0 +1,35 @@
+N = 120, 200 runs per S/G
+S/G 0    bo4 65.6 b5 13.9 bb 5.5 b1 2.9 55 7.4 4o5 4.7 | bonds 119.0 births 6.63 welds 6.58 elective 7.80 frags 1.00 one-molecule 100% | resinol share 99% | unreacted 7.4
+          {'55 weld': 3.27, '55 elective': 4.1, '4o5 weld': 2.26, '4o5 elective': 2.45}
+S/G 0.5  bo4 70.8 b5 10.1 bb 5.9 b1 3.4 55 4.6 4o5 5.2 | bonds 119.0 births 7.47 welds 7.39 elective 4.30 frags 1.00 one-molecule 100% | resinol share 94% | unreacted 4.7
+          {'55 weld': 2.82, '55 elective': 1.8, '4o5 weld': 3.4, '4o5 elective': 1.82}
+S/G 1    bo4 73.6 b5 7.6 bb 6.4 b1 3.6 55 3.0 4o5 5.9 | bonds 118.8 births 8.00 welds 7.78 elective 2.80 frags 1.18 one-molecule 90% | resinol share 95% | unreacted 3.5
+          {'55 weld': 1.97, '55 elective': 0.99, '4o5 weld': 4.58, '4o5 elective': 1.36}
+S/G 2    bo4 77.1 b5 5.3 bb 6.6 b1 3.9 55 1.7 4o5 5.3 | bonds 117.7 births 7.97 welds 6.62 elective 1.59 frags 2.31 one-molecule 42% | resinol share 98% | unreacted 2.3
+          {'55 weld': 1.27, '55 elective': 0.4, '4o5 weld': 4.35, '4o5 elective': 0.95}
+S/G 3    bo4 79.4 b5 4.3 bb 6.8 b1 3.9 55 1.1 4o5 4.5 | bonds 116.5 births 8.02 welds 5.45 elective 1.11 frags 3.55 one-molecule 14% | resinol share 99% | unreacted 1.8
+          {'55 weld': 0.9, '55 elective': 0.24, '4o5 weld': 3.78, '4o5 elective': 0.71}
+S/G 4    bo4 80.5 b5 3.7 bb 6.9 b1 4.2 55 0.8 4o5 4.0 | bonds 115.6 births 7.89 welds 4.47 elective 1.05 frags 4.40 one-molecule 6% | resinol share 101% | unreacted 1.7
+          {'55 weld': 0.58, '55 elective': 0.21, '4o5 weld': 3.29, '4o5 elective': 0.7}
+
+size dependence, 150 runs per cell, constants unchanged
+S/G 0 DP  20 bo4 66.7 b5 14.0 bb 6.2 b1 2.8 55 6.1 4o5 4.2 | births 0.70 frags 1.00
+S/G 0 DP  40 bo4 65.5 b5 14.7 bb 5.6 b1 2.9 55 6.9 4o5 4.4 | births 1.81 frags 1.00
+S/G 0 DP  80 bo4 65.9 b5 14.3 bb 5.2 b1 2.7 55 7.4 4o5 4.4 | births 4.03 frags 1.00
+S/G 0 DP 120 bo4 65.5 b5 14.1 bb 5.5 b1 2.9 55 7.4 4o5 4.7 | births 6.65 frags 1.00
+S/G 0 DP 240 bo4 65.5 b5 13.5 bb 5.7 b1 2.9 55 7.4 4o5 4.9 | births 14.47 frags 1.00
+S/G 1 DP  20 bo4 74.1 b5 8.8 bb 6.9 b1 3.4 55 2.5 4o5 4.3 | births 0.85 frags 1.08
+S/G 1 DP  40 bo4 74.5 b5 8.6 bb 6.3 b1 3.5 55 2.9 4o5 4.3 | births 2.05 frags 1.23
+S/G 1 DP  80 bo4 73.7 b5 7.8 bb 6.2 b1 3.8 55 3.0 4o5 5.5 | births 4.94 frags 1.23
+S/G 1 DP 120 bo4 73.9 b5 7.5 bb 6.2 b1 3.7 55 3.0 4o5 5.8 | births 7.81 frags 1.19
+S/G 1 DP 240 bo4 73.1 b5 7.4 bb 6.4 b1 3.7 55 3.5 4o5 5.9 | births 16.94 frags 1.00
+S/G 3 DP  20 bo4 80.4 b5 4.6 bb 7.1 b1 4.6 55 0.5 4o5 2.8 | births 0.83 frags 1.45
+S/G 3 DP  40 bo4 80.0 b5 4.3 bb 7.0 b1 4.4 55 0.7 4o5 3.7 | births 2.29 frags 2.02
+S/G 3 DP  80 bo4 79.6 b5 4.6 bb 7.0 b1 3.9 55 0.9 4o5 4.0 | births 5.19 frags 3.12
+S/G 3 DP 120 bo4 79.5 b5 4.2 bb 6.8 b1 4.0 55 1.2 4o5 4.4 | births 8.03 frags 3.59
+S/G 3 DP 240 bo4 78.4 b5 3.8 bb 6.9 b1 3.9 55 1.4 4o5 5.6 | births 17.09 frags 3.79
+
+commelinid features, S/G 0.8, 40 runs, main effects in percentage points
+pct_h        {'bo4': np.float64(0.67), 'b5': np.float64(-0.09), 'bb': np.float64(-0.31), 'b1': np.float64(-0.3), '55': np.float64(0.19), '4o5': np.float64(-0.15)}
+frac_pca     {'bo4': np.float64(0.0), 'b5': np.float64(0.0), 'bb': np.float64(0.0), 'b1': np.float64(0.0), '55': np.float64(0.0), '4o5': np.float64(0.0)}
+frac_tricin  {'bo4': np.float64(1.05), 'b5': np.float64(-0.14), 'bb': np.float64(-0.89), 'b1': np.float64(0.04), '55': np.float64(0.02), '4o5': np.float64(-0.08)}

@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-anchor_softwood.log",
+ "_held_out": [
+  "anchor_softwood"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 175.16413508313119,
+ "k_bo4": 8.0,
+ "k_b5": 2.1593640815383743,
+ "k_b1": 0.5326112242874733,
+ "k_bb": 28.45601031447618,
+ "k_55": 0.6003023671287538,
+ "k_4o5": 0.1899124367293464,
+ "k_bo4_nuc": 1.5909748550516076,
+ "k_nuc": 5.54583920602922
+}

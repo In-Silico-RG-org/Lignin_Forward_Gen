@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-wangdeuss2021_pine_mwl.log",
+ "_held_out": [
+  "wangdeuss2021_pine_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 177.13775270701993,
+ "k_bo4": 8.0,
+ "k_b5": 2.1717964720225584,
+ "k_b1": 0.5397923512177313,
+ "k_bb": 28.615592441325095,
+ "k_55": 0.6385608022440694,
+ "k_4o5": 0.17275175120634315,
+ "k_bo4_nuc": 1.8334151212302228,
+ "k_nuc": 5.62213115677927
+}

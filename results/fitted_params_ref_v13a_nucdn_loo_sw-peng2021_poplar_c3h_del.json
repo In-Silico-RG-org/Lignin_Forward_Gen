@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-peng2021_poplar_c3h_del.log",
+ "_held_out": [
+  "peng2021_poplar_c3h_del"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 181.6791148418885,
+ "k_bo4": 8.0,
+ "k_b5": 2.1843422982840424,
+ "k_b1": 0.54097020196716,
+ "k_bb": 27.995848870931965,
+ "k_55": 0.6400506754705745,
+ "k_4o5": 0.17386530731224678,
+ "k_bo4_nuc": 1.8135377864912876,
+ "k_nuc": 5.563629171102071
+}

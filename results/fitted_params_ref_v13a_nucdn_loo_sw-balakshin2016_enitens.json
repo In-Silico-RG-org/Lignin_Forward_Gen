@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-balakshin2016_enitens.log",
+ "_held_out": [
+  "balakshin2016_enitens"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 183.5794871659977,
+ "k_bo4": 8.0,
+ "k_b5": 2.1788440486673966,
+ "k_b1": 0.5426262991832047,
+ "k_bb": 28.25755002097695,
+ "k_55": 0.6404557430274791,
+ "k_4o5": 0.17343519966707704,
+ "k_bo4_nuc": 1.7862218033184547,
+ "k_nuc": 5.58744413357652
+}

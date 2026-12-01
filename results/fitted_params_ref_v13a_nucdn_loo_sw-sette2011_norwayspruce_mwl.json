@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-sette2011_norwayspruce_mwl.log",
+ "_held_out": [
+  "sette2011_norwayspruce_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 186.1213124949265,
+ "k_bo4": 8.0,
+ "k_b5": 2.177156815630556,
+ "k_b1": 0.5433251167613764,
+ "k_bb": 28.2092505739316,
+ "k_55": 0.6401286707349343,
+ "k_4o5": 0.17335510585128472,
+ "k_bo4_nuc": 1.7862213258708983,
+ "k_nuc": 5.588290154714916
+}

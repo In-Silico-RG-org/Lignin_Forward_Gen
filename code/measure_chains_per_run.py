@@ -31,7 +31,7 @@ def sweep(rows, params, reps, grid):
         p = dict(params); p["k_nuc"] = float(kn)
         bb = b5 = 0.0; br = fr = 0.0; n = 0
         for row in rows:
-            for b, f, _m, frac in runs_for(row, p, reps, SEED_BASES, want_frac=True):
+            for b, f, *_, frac in runs_for(row, p, reps, SEED_BASES, want_frac=True):
                 bb += 100.0 * frac.get("bb", 0.0); b5 += 100.0 * frac.get("b5", 0.0)
                 br += b; fr += f; n += 1
         print("%8.2f %9.2f %9.2f %9.2f %9.2f" % (kn, bb/n, br/n, fr/n, b5/n))

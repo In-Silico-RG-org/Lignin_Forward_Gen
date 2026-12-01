@@ -1,0 +1,17 @@
+{
+ "_note": "ADOPTED: v13a_nucdn constants plus the settings that define continuous nucleation (n_nuclei inert)",
+ "_held_out": [],
+ "_source_weighted": true,
+ "_chi2_eval": 184.3489472660254,
+ "k_bo4": 8.0,
+ "k_b5": 2.1768266143696646,
+ "k_b1": 0.543058863317605,
+ "k_bb": 28.31188191118015,
+ "k_55": 0.6406859388815279,
+ "k_4o5": 0.17337000027871152,
+ "k_bo4_nuc": 1.196597090244355,
+ "k_nuc": 5.5881008522124755,
+ "nucleation_on": 0.0,
+ "pool_target": 1.0,
+ "n_nuclei": 6.0
+}

@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-sette2011_beech_mwl.log",
+ "_held_out": [
+  "sette2011_beech_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 177.13516844830284,
+ "k_bo4": 8.0,
+ "k_b5": 2.1875893621272104,
+ "k_b1": 0.5381708316176531,
+ "k_bb": 28.270604988732508,
+ "k_55": 0.6411349572666606,
+ "k_4o5": 0.17397353748549182,
+ "k_bo4_nuc": 1.771157734277445,
+ "k_nuc": 5.5641959040950715
+}

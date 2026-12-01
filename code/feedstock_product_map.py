@@ -2,7 +2,7 @@
 """
 feedstock_product_map.py -- what monomer composition does to the products of reductive
 depolymerization, from molecules built by the forward generator (adopted constants,
-results/fitted_params_ref_v11f_sw.json). Educational companion to feedstock_yield_screen.py.
+results/adopted_params.json). Educational companion to feedstock_yield_screen.py.
 
 Panels
   a, b  composition map: S/G (x) and H fraction (y) on a grid; colour = predicted monomer
@@ -34,7 +34,7 @@ sys.path.insert(0, HERE)
 import mini_forward_generator as mfg  # noqa: E402
 
 N, SEED, KEEP6 = 120, 92000, 0.675
-PARAMS = {k: v for k, v in json.load(open(os.path.join(REPO, "results", "fitted_params_ref_v11f_sw.json"))).items()
+PARAMS = {k: v for k, v in json.load(open(os.path.join(REPO, "results", "adopted_params.json"))).items()
           if not k.startswith("_")}
 SG_GRID = np.array([0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4])
 H_GRID = np.array([0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35])

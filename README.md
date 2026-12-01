@@ -22,190 +22,141 @@ boldly calibrate where no model has calibrated before.
 If you use this software, please cite the paper and the archived release (see
 [Citation](#citation)). `CITATION.cff` carries both in machine-readable form.
 
-## Requirements
+## The adopted model
 
-Two separate environments, because the two generators being compared don't share a
-Python version:
+The generator builds one 120-unit molecule at a time in a **single stage**:
+monomer-monomer coupling competes with chain growth throughout the run, at its own
+fitted rate `k_nuc`. Seven constants are fitted to 58 native lignins (161 measured
+ratios to β-O-4); 11 further lignins are used for validation only.
 
-- **`lignin`** — Python 3.9+, NumPy, SciPy. Runs the forward generator itself and
-  every calibration, ablation, validation and identifiability script.
-  ```bash
-  conda create -n lignin python=3.9 numpy scipy
-  ```
-- **`lignin_kmc`** — Python 3.6, plus [`ligninkmc`](https://github.com/michaelorella/ligninkmc)
-  (the Lignin-KMC reference model, Orella et al. 2019). Only needed for the
-  `calibrate_kmc_ref.py` comparison and the `cross_*.py` scripts; not needed to run
-  the forward generator or reproduce its own calibration.
-  ```bash
-  conda create -n lignin_kmc python=3.6
-  conda run -n lignin_kmc pip install ligninkmc
-  ```
+The chain-start rate scales with the simulated size, `k_nuc` × N/120, so the factor is 1
+at the 120 units used in the fit. Other sizes run with the same constants, without
+refitting.
 
-The paper's committed logs in `results/` (the `_v11f` fit, its ablations,
-cross-validation and identifiability, and the Lignin-KMC `_v60i` comparison) were produced
-with Python 3.9, NumPy 1.26.4 and SciPy 1.10.1 (Lignin-KMC: `ligninkmc` 0.2.2). The generator is seeded and deterministic; the Nelder–Mead calibration can
-land on a marginally different optimum under a different SciPy version.
+[`results/adopted_params.json`](results/adopted_params.json) holds the constants
+**and** the settings that define the model (`nucleation_on = 0`, `pool_target = 1`;
+`n_nuclei` is then inert). Scripts that read this file need no other setting. The
+same constants without the settings are in
+`results/fitted_params_ref_v13a_nucdn_sw.json`; run on their own they would switch the
+two-stage burst back on, unless the script sets the model itself.
 
-## Repository layout
+## Install
 
-```
-code/
-  mini_forward_generator.py   The forward generator itself (814 lines, 18 functions) — the core contribution
-  predict.py                  Predict a new feedstock's inventory from its S/G and H alone — start here
-  reference_set.py            The 60-sample reference set and the ratio-to-beta-O-4 objective
-  calibrate_ref.py            Calibrate the seven constants (the current, v1.1 fit)
-  calibrate_kmc_ref.py        Calibrate Lignin-KMC on identical footing (needs the lignin_kmc env)
-  identifiability_ref.py      Which of the seven constants the data determine
-  score_validation.py         Score the eleven lignins never used in the fit
-  weld_decomposition.py       Split condensed bonds into structural welds vs. elective attachments
-  connectivity_experiment.py  Dependence of the fit on simulation size (DP)
-  structure_from_run.py       Real 2D/3D structures from a recorded run
-  *_experiment.py, *_sensitivity*.py
-                               Individual ablations and sensitivity tests (paper SI)
-  cross_*.py                  Matched cross-generator comparison harness (LigninGraphs, LGS)
-  calibrate_full.py           The original three-anchor calibration (superseded by calibrate_ref.py;
-                               kept for provenance, not what the current paper reports)
-docs/experiments.md          Notes on the individual experiments
-data/reference_inventories.csv
-                               The 60 fitted + 11 validation-only lignins, with provenance per row
-results/                      Calibration/validation logs and the adopted fitted constants
-requirements.txt
-CITATION.cff                  How to cite the software and the paper
-LICENSE                       MIT
-```
-
-`code/` is 7,046 lines across 38 files. The sections below cover the main line of the
-paper; every committed log names the script and settings that produced it in its header.
-
-## Just want a prediction for your own feedstock?
+Python 3.9 or later.
 
 ```bash
-conda run -n lignin python code/predict.py --sg 1.4 --h 0.03
+pip install numpy scipy matplotlib    # rdkit only for code/structure_from_run.py
 ```
 
-Runs the generator at the paper's adopted constants for your S/G ratio and H fraction,
-prints the predicted linkage inventory, and tells you whether that composition falls
-inside the range of the sixty fitted samples (S/G 0–38, H 0–31%) or is an
-extrapolation. This is the only command most users need — everything below is how the
-constants it uses were obtained and tested.
+| needs | scripts |
+|---|---|
+| NumPy only | `score_at_bases.py`, `score_at_sizes.py`, `size_dependence.py`, `adopted_model_statistics.py`, `measure_chains_per_run.py`, `test_seed_artifact.py` |
+| standard library only | `paper_statistics.py`, `summarize_loo.py`, `summarize_loso.py`, `onestage_table.py` |
+| NumPy + SciPy | `predict.py`, `score_validation.py`, `calibrate_ref.py`, `identifiability_ref.py`, `seed_noise_v12c.py` |
+| NumPy + Matplotlib | `feedstock_product_map.py`, `feedstock_yield_screen.py` |
+| RDKit | `structure_from_run.py` |
+| `ligninkmc` 0.2.2 (Python 3.6 environment) | `calibrate_kmc_ref.py` (Lignin-KMC refit) |
+
+## Quick start
+
+```bash
+python code/predict.py --sg 1.4 --h 0.03
+```
+
+Predicts the linkage inventory of a feedstock at the adopted constants, in about one
+second, and says whether the composition lies inside the range of the 58 fitted
+samples (S/G 0-38, H 0-31%).
 
 ## Reproducing the paper
 
-All commands run from the repository root. Runs are seeded and deterministic, so
-your numbers should match the committed logs in `results/` — engage.
+Run from the repository root. Runs are seeded and deterministic. The `>` redirections
+overwrite committed files with identical content; a refit under an existing `--tag`
+overwrites its log and constants, so use a new tag to keep them.
 
-### 1. Calibration — fit the seven constants on the 60-sample reference set
+### From the committed constants and logs (seconds to about 15 minutes each)
 
-```bash
-conda run -n lignin python code/calibrate_ref.py --source-weight --reps 8 --tag _v11f_sw
-```
+| paper result | command | output file |
+|---|---|---|
+| Source-weighted χ² of the adopted fit, 184.349 | `python code/score_at_bases.py results/adopted_params.json` | printed; matches `results/calibration_ref_v13a_nucdn_sw.log` |
+| Source-weighted χ² of the two-stage refit, 183.99 | `python code/score_at_bases.py results/fitted_params_ref_v13c_twostage.json --two-stage` | printed; matches `results/calibration_ref_v13c_twostage.log` |
+| Residuals, one against two stages, Lignin-KMC, spread of the cross-validation constants | `python code/paper_statistics.py > results/paper_statistics_v13a.log` | `results/paper_statistics_v13a.log` |
+| One against two stages, table only | `python code/onestage_table.py results/calibration_ref_v13c_twostage.log results/calibration_ref_v13a_nucdn_sw.log` | printed |
+| Leave one sample out, ratio 1.00 | `python code/summarize_loo.py 'results/calibration_ref_v13a_nucdn_loo_sw-*.log' results/calibration_ref_v13a_nucdn_sw.log` | printed |
+| Leave one source out, ratio 1.12 | `python code/summarize_loso.py 'results/calibration_ref_v13a_nucdn_loso_sw-*.log' results/calibration_ref_v13a_nucdn_sw.log` | printed |
+| The 11 validation-only lignins | `python code/score_validation.py --tag _v13a` | `results/validation_scores_v13a.json` |
+| Linkages, chains, welds, dependence on size, grass features | `python code/adopted_model_statistics.py > results/adopted_model_statistics.log` | `results/adopted_model_statistics.log` |
+| Linkages against simulation size, rate scaled or not, one and two stages | `python code/size_dependence.py > results/size_dependence.log` | `results/size_dependence.log` |
+| χ² of the adopted constants at other sizes (uses 7 processes) | `python code/score_at_sizes.py > results/score_at_sizes.log` | `results/score_at_sizes.log` |
+| Chains, fragments and welds over the 58 samples | `python code/measure_chains_per_run.py > results/chains_per_run_v13a_nucdn.log` | `results/chains_per_run_v13a_nucdn.log` |
+| Sweep of `k_nuc` | `python code/measure_chains_per_run.py --reps 4 --sweep-knuc > results/knuc_sweep_v13a_nucdn.log` | `results/knuc_sweep_v13a_nucdn.log` |
+| First chain seeded by a monomer-monomer event, constants fixed | `python code/test_seed_artifact.py > results/seed_artifact_v13a_nucdn.log` | `results/seed_artifact_v13a_nucdn.log` |
+| Unseen seed bases, one against two stages | `python code/seed_noise_v12c.py --tags none --also results/fitted_params_ref_v13c_twostage.json results/fitted_params_ref_v13a_nucdn_sw.json --out-tag NEW` | compare with `results/seed_noise_v13c_twostage.log` |
+| Unseen seed bases, the starts of the fit | `python code/seed_noise_v12c.py --tags nucdn --also results/fitted_params_ref_v13a_{nucdn,bbup,s0}_sw.json results/fitted_params_ref_v11g_sw.json --out-tag NEW` | compare with `results/seed_noise_v13a.log` |
+| Identifiability | `python code/identifiability_ref.py --continuous-nuc --params results/fitted_params_ref_v13a_nucdn_sw.json --tag _v13a_nucdn_sw` | `results/identifiability_ref_v13a_nucdn_sw.{log,csv}` |
+| Products of depolymerization | `python code/feedstock_product_map.py` | `results/feedstock_product_map.json`, `results/figures/feedstock_product_map.{png,pdf}` |
 
-Fits `k_β5, k_β1, k_ββ, k_55, k_4o5, n_nuclei, k_β-O-4,nuc` against the 60 native
-lignins (`data/reference_inventories.csv`), source-weighted so no single laboratory
-sets the fit, with `k_β-O-4 = 8` pinned. Writes `results/calibration_ref_v11f_sw.log`
-and `results/fitted_params_ref_v11f_sw.json` — the exact names already committed
-(χ² = 203.0), so this reruns the paper's adopted fit under its own name rather than
-a new one. Leaving `--tag` off still works, but lands on `fitted_params_ref_sw.json`
-instead (the plain default tag is just `_sw`, not `_v11f_sw` — that part names which
-dated round of reruns it was, not something the script picks on its own).
+### Refits (minutes on 24 cores for a fit, hours for one fold on one core)
 
-### 2. Validation — leave-one-sample-out and leave-one-source-out
-
-```bash
-# one fold, repeat per sample_id (or script it over data/reference_inventories.csv)
-conda run -n lignin python code/calibrate_ref.py --source-weight --hold-out anchor_softwood --tag _loo-anchor_softwood
-
-# collect all folds against the full-fit log
-python code/summarize_loo.py 'results/calibration_ref_loo-*.log' results/calibration_ref_v11f_sw.log
-```
-
-Reproduces the held-out/in-sample ratios in the paper (LOO 1.02, LOSO 1.12).
-Leave-one-source-out holds out every sample from one laboratory at once instead of
-one sample.
-
-### 3. Ablations — which rule does the work
+All our refits share one objective: four seed bases, eight replicates each.
 
 ```bash
-conda run -n lignin python code/calibrate_ref.py --source-weight --fix end_restricted=0 --tag _ablate_endres
-conda run -n lignin python code/calibrate_ref.py --source-weight --fix nucleation_on=0  --tag _ablate_single
+OBJ="--source-weight --seed-bases 7000 17000 27000 37000 --reps 8 --eval-reps 30"
+ONE="$OBJ --continuous-nuc"                              # adopted, single stage
+BEST=results/fitted_params_ref_v13a_nucdn_sw.json
 ```
 
-Removing the phenolic-end restriction costs 22% χ²; removing the two-stage
-nucleation structure lowers the source-weighted total slightly, by about the
-seed-to-seed noise, and splits sample by sample (the paper's SI has the sample-by-sample breakdown).
+| paper result | command | output tag |
+|---|---|---|
+| Adopted fit, χ² 184.3 | `python code/calibrate_ref.py --procs 24 $ONE --start results/fitted_params_ref_v12c_nucdn_sw.json --tag _v13a_nucdn_sw` | `_v13a_nucdn_sw` |
+| Start at high `k_ββ` | `... $ONE --start results/fitted_params_ref_v12c_bbup_sw.json --tag _v13a_bbup_sw` | `_v13a_bbup_sw` |
+| Two-stage refit, χ² 184.0 | `... $OBJ --start results/fitted_params_ref_v11g_sw.json --tag _v13c_twostage` | `_v13c_twostage` |
+| End-restriction off, χ² 206.3 | `... $ONE --start $BEST --fix end_restricted=0 --tag _v13a_noendrule` | `_v13a_noendrule` |
+| First chain seeded, χ² 187.2 | `... $ONE --start $BEST --fix seed_by_nucleation=1 --tag _v13a_seednuc` | `_v13a_seednuc` |
+| Eighth constant α-O-4, χ² 195.5 | `... $ONE --start $BEST --with-ao4 --tag _v13a_ao4` | `_v13a_ao4` |
+| Eighth constant oligomer β-β, χ² 189.2 | `... $ONE --start $BEST --with-oligobb --tag _v13a_oligobb` | `_v13a_oligobb` |
+| One leave-one-sample-out fold | `python code/calibrate_ref.py $ONE --hold-out SAMPLE --start $BEST --tag _v13a_nucdn_loo_sw-SAMPLE` | `_v13a_nucdn_loo_sw-*` |
+| One leave-one-source-out fold (no `--start`) | `python code/calibrate_ref.py $ONE --hold-out SAMPLE1 SAMPLE2 ... --tag _v13a_nucdn_loso_sw-SOURCE` | `_v13a_nucdn_loso_sw-*` |
+| Lignin-KMC, χ² 349.7 | `python code/calibrate_kmc_ref.py --procs 24 $OBJ --tag _v13a_savg_sw` (needs `ligninkmc`) | `results/*_kmc_ref_v13a_savg_sw.*` |
 
-### 4. Eighth constants — declined on purpose
+`...` is `python code/calibrate_ref.py --procs 24`. Each tag gives
+`results/calibration_ref<tag>.log` and `results/fitted_params_ref<tag>.json`. The samples
+held out in each fold are in the `_held_out` field of its JSON. Nelder-Mead may end at
+a marginally different optimum under another SciPy version.
 
-```bash
-conda run -n lignin python code/calibrate_ref.py --source-weight --with-ao4     --start results/fitted_params_ref_v11f_sw.json --tag _ao4
-conda run -n lignin python code/calibrate_ref.py --source-weight --with-oligobb --start results/fitted_params_ref_v11f_sw.json --tag _oligobb
-```
+## Earlier experiments, kept for the record
 
-(explicit `--tag` on both — without one, the default is just `_sw` for any
-source-weighted run, so these two would otherwise overwrite the same output file.)
+These belong to earlier versions of the model and are **not** the adopted one. Their
+code and logs are unchanged.
 
-Both candidate reactions (a chain-joining α-O-4 ether, a re-oxidised oligomer β-β)
-are tested and declined — the fit does not need them, and the paper says why.
-
-### 5. Identifiability — which of the seven the data actually pin down
-
-```bash
-conda run -n lignin python code/identifiability_ref.py --params results/fitted_params_ref_v11f_sw.json
-```
-
-Sweeps each constant over its full range with the other six fixed, compared against
-the model's own run-to-run noise. Six of seven are determined; the seventh
-(`k_β-O-4,nuc`) barely moves the predictions.
-
-### 6. Validation-only samples — eleven lignins never in the fit
-
-```bash
-conda run -n lignin python code/score_validation.py --params results/fitted_params_ref_v11f_sw.json
-```
-
-Nothing is fitted here — this just scores the held-out samples (cork, grasses,
-*Miscanthus* at three processing levels) against the adopted constants.
-
-### 7. Welds and size-dependence
-
-```bash
-conda run -n lignin python code/weld_decomposition.py      --params results/fitted_params_ref_v11f_sw.json
-conda run -n lignin python code/connectivity_experiment.py --params results/fitted_params_ref_v11f_sw.json
-```
-
-Splits condensed bonds into structurally forced welds vs. elective C5 attachments,
-and checks how much the fit depends on the simulated system size (120 units) —
-reported honestly as part of the calibrated model, not hidden.
-
-### 8. Lignin-KMC on identical footing
-
-```bash
-conda run -n lignin_kmc python code/calibrate_kmc_ref.py --source-weight --procs 24
-```
-
-Calibrates Lignin-KMC's own multipliers on the same 60 samples, same objective,
-same number of free parameters (seven). Needs the separate `lignin_kmc`
-environment — see Requirements.
-
-### 9. Optional — cross-generator comparison
-
-The `code/cross_*.py` scripts run the forward generator against LigninGraphs and
-LGS (backward generators) on matched parameterizations. These require the
-respective generators installed; see the header of each script.
+- **Two-stage model** (a burst of `n_nuclei` dimers, then growth). `connectivity_experiment.py`,
+  `weld_decomposition.py`, `poisson_nuclei_experiment.py` and `knuc_nuclei_experiment.py`
+  assume `n_nuclei`; do not run them with `adopted_params.json`. Logs tagged `v11*`,
+  and the Lignin-KMC logs tagged `v60*`, belong to it.
+- **Three-anchor calibration**: `calibrate.py`, `calibrate_full.py` (its bounds are still
+  imported), `validate.py`, `param_recovery_experiment.py`, `seed_averaged_refit.py`,
+  `intermediate_sg_experiment.py`, `plot_intermediate_sg.py`, `hardwood_sg_trends.py`,
+  `plot_external_validation.py`, `check_chemistry_fix.py`, `ao4_multifragment_experiment.py`,
+  `*4o5*sensitivity*.py`. Described in `docs/experiments.md`.
+- **Comparison with other generators**: `cross_*.py`, `forward_emergence_sweep.py`,
+  `supply_regime_sweep.py`; these need the other generators (see each header).
+- `results/README.md` indexes these older files; its "current" labels predate the
+  adopted model. The structures in `results/structures/` were also built with earlier
+  constants.
 
 ## Data
 
-`data/reference_inventories.csv` is the full reference set: 60 native lignins used
-in the fit and 11 kept for validation only, one row per sample, with species,
-method, S/G, H fraction, every linkage it reports, and the resinol (β-β)
-units-vs-bonds convention applied to that source. Provenance for every row is in
-the paper's SI §S4.
+`data/reference_inventories.csv` has one row per sample: species, method, S/G, H
+fraction, every linkage reported, and notes on the source. The 58 rows with
+`use_fit = 1` are fitted; 11 others, with `use_val = 1`, are validation only; the
+remaining two are used for neither.
 
 ## License
 
 Released under the [MIT License](LICENSE).
 
 ## Citation
+
+Please cite the paper and this software (`CITATION.cff`).
 
 ```bibtex
 @software{lignin_forward_gen,
@@ -214,12 +165,9 @@ Released under the [MIT License](LICENSE).
              lignin linkage distributions},
   year    = {2026},
   url     = {https://github.com/In-Silico-RG/Lignin_Forward_Gen},
-  doi     = {10.5281/zenodo.21630116}
+  doi     = {[PENDIENTE: DOI of this release]}
 }
 ```
-
-Each release is archived on Zenodo and gets its own DOI; `10.5281/zenodo.21630116`
-above is the concept DOI, which always resolves to the newest version.
 
 ## Contact
 

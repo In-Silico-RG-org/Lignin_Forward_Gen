@@ -1,0 +1,51 @@
+
+== one stage: 58 samples, 161 terms, unweighted chi2 650.9; per term median 3.96 range 0.28-16.03
+   b5    n=58 sum z2   244.9  mean z +0.46  min -4.43 max +4.05  |z|>2: 20
+   bb    n=58 sum z2   309.7  mean z -1.03  min -4.06 max +2.46  |z|>2: 30
+   b1    n=28 sum z2    37.9  mean z +0.03  min -3.55 max +2.51  |z|>2: 2
+   c55   n= 2 sum z2     1.2  mean z +0.70  min +0.33 max +1.06  |z|>2: 0
+   c4o5  n= 2 sum z2    23.2  mean z -0.83  min -4.14 max +2.47  |z|>2: 2
+   dc    n=13 sum z2    34.2  mean z -1.50  min -2.48 max -0.09  |z|>2: 3
+   happs bb: n=22, 21 below -2, range of those (-4.06, -2.53)
+    anchor_softwood (0.0, 10.22, {'b5': -0.91, 'bb': 1.47, 'b1': 0.07, 'c55': 1.06, 'c4o5': 2.47})
+    capanema2005_egrandis (1.72, 41.71, {'b5': 1.73, 'bb': 2.32, 'b1': -3.55, 'c55': 0.33, 'c4o5': -4.14, 'dc': -1.88})
+
+== two stages: 58 samples, 161 terms, unweighted chi2 672.8; per term median 4.20 range 0.36-17.66
+   b5    n=58 sum z2   209.9  mean z +0.22  min -4.42 max +3.65  |z|>2: 16
+   bb    n=58 sum z2   355.5  mean z -1.39  min -4.32 max +2.68  |z|>2: 28
+   b1    n=28 sum z2    38.5  mean z -0.44  min -4.12 max +1.52  |z|>2: 1
+   c55   n= 2 sum z2     0.7  mean z +0.47  min +0.09 max +0.86  |z|>2: 0
+   c4o5  n= 2 sum z2    27.4  mean z -0.55  min -4.21 max +3.11  |z|>2: 2
+   dc    n=13 sum z2    40.8  mean z -1.67  min -2.62 max -0.34  |z|>2: 4
+   happs bb: n=22, 21 below -2, range of those (-4.32, -2.94)
+    anchor_softwood (0.0, 14.16, {'b5': -0.9, 'bb': 1.69, 'b1': -0.37, 'c55': 0.86, 'c4o5': 3.11})
+    capanema2005_egrandis (1.72, 43.75, {'b5': 1.38, 'bb': 1.67, 'b1': -4.12, 'c55': 0.09, 'c4o5': -4.21, 'dc': -2.09})
+
+== Lignin-KMC: 58 samples, 161 terms, unweighted chi2 1101.3; per term median 5.74 range 0.40-22.61
+   b5    n=58 sum z2   208.5  mean z -0.27  min -4.50 max +3.12  |z|>2: 17
+   bb    n=58 sum z2   493.7  mean z -1.70  min -5.78 max +3.86  |z|>2: 35
+   b1    n=28 sum z2   266.2  mean z -2.87  min -6.59 max -1.00  |z|>2: 20
+   c55   n= 2 sum z2    16.7  mean z -2.65  min -3.80 max -1.50  |z|>2: 1
+   c4o5  n= 2 sum z2    22.1  mean z -2.74  min -4.62 max -0.86  |z|>2: 1
+   dc    n=13 sum z2    94.3  mean z -2.64  min -3.39 max -1.67  |z|>2: 11
+   happs bb: n=22, 22 below -2, range of those (-5.6, -2.24)
+    anchor_softwood (0.0, 23.73, {'b5': -1.16, 'bb': -1.8, 'b1': -1.99, 'c55': -3.8, 'c4o5': -0.86})
+    capanema2005_egrandis (1.72, 79.34, {'b5': 1.02, 'bb': 1.49, 'b1': -6.59, 'c55': -1.5, 'c4o5': -4.62, 'dc': -3.01})
+
+== one stage against two stages (unweighted chi2)
+   S/G = 0              n= 7  two    82.0  one    77.4  two better in 3
+   0 < S/G < 1.5        n=16  two   183.1  one   175.8  two better in 6
+   1.5 <= S/G <= 2.5    n=27  two   348.6  one   335.8  two better in 8
+   S/G > 2.5            n= 8  two    59.2  one    61.9  two better in 5
+   softwood anchor      n= 1  two    14.2  one    10.2  two better in 0
+   E. grandis           n= 1  two    43.8  one    41.7  two better in 0
+   Happs                n=22  two   335.9  one   294.7  two better in 1
+   Balakshin            n=12  two    87.6  one   105.5  two better in 10
+   all                  n=58  two   672.8  one   650.9  two better in 22
+
+== LOO folds 58: largest change median 49% max 53%; unchanged 0; evals 155-276
+   loo spread: {'k_b5': '2.16-2.21', 'k_b1': '0.533-0.543', 'k_bb': '26.9-29.3', 'k_55': '0.6-0.655', 'k_4o5': '0.172-0.19', 'k_bo4_nuc': '1.59-1.83', 'k_nuc': '5.52-5.62'}
+   loso spread: {'k_b5': '2.04-2.22', 'k_b1': '0.448-0.594', 'k_bb': '16.6-27.3', 'k_55': '0.306-0.744', 'k_4o5': '0.148-0.3', 'k_bo4_nuc': '0.85-1.27', 'k_nuc': '4.62-6.19'}
+   start s0 {'k_b5': 2.131, 'k_b1': 0.563, 'k_bb': 28.159, 'k_55': 0.565, 'k_4o5': 0.142, 'k_bo4_nuc': 2.03, 'k_nuc': 5.138}
+   start bbup {'k_b5': 2.247, 'k_b1': 0.525, 'k_bb': 55.041, 'k_55': 0.639, 'k_4o5': 0.175, 'k_bo4_nuc': 1.786, 'k_nuc': 5.515}
+   start nucdn {'k_b5': 2.177, 'k_b1': 0.543, 'k_bb': 28.312, 'k_55': 0.641, 'k_4o5': 0.173, 'k_bo4_nuc': 1.197, 'k_nuc': 5.588}

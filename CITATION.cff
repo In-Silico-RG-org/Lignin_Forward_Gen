@@ -12,7 +12,7 @@ abstract: >-
   not a kinetic Monte Carlo model). Three rules of radical coupling apply: only
   phenolic chain ends accept an incoming monomer, beta-beta forms only between two
   monomers, and beta-1 needs an acceptor already in a beta-O-4. Seven dimensionless
-  constants are calibrated by Nelder-Mead on sixty native lignins from thirteen
+  constants are calibrated by Nelder-Mead on fifty-eight native lignins from thirteen
   sources (quantitative 13C and HSQC NMR), each paper weighted equally, and
   validated by leave-one-sample-out and leave-one-source-out cross-validation;
   eleven further lignins are used for validation only. The linkage distribution

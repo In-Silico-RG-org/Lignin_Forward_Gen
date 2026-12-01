@@ -15,7 +15,7 @@ committed logs, not a reimplementation.
     conda run -n lignin python code/predict.py --sg 1.4 --h 0.03
     conda run -n lignin python code/predict.py --sg 1.4 --h 0.03 --reps 30
     conda run -n lignin python code/predict.py --sg 1.4 --h 0.03 \
-        --params results/fitted_params_ref_v11f_sw.json
+        --params results/adopted_params.json
 """
 import argparse
 import json
@@ -27,11 +27,11 @@ sys.path.insert(0, HERE)
 import reference_set as rs                    # noqa: E402
 from calibrate_ref import simulate             # noqa: E402
 
-DEFAULT_PARAMS = os.path.join(HERE, os.pardir, "results", "fitted_params_ref_v11f_sw.json")
+DEFAULT_PARAMS = os.path.join(HERE, os.pardir, "results", "adopted_params.json")
 
 
 def fitted_range():
-    """(sg_min, sg_max, h_min, h_max) across the 60 samples actually fitted."""
+    """(sg_min, sg_max, h_min, h_max) across the 58 samples actually fitted."""
     rows = rs.load_reference_set(fit_only=True)
     sgs = [r["sg_ratio"] for r in rows]
     hs = [r["h_frac"] or 0.0 for r in rows]
@@ -44,7 +44,7 @@ def main():
     ap.add_argument("--sg", type=float, required=True, help="S/G ratio of the feedstock")
     ap.add_argument("--h", type=float, default=0.0, help="H (p-hydroxyphenyl) fraction, 0-1 (default 0)")
     ap.add_argument("--params", default=DEFAULT_PARAMS,
-                     help="fitted_params*.json to run at (default: the paper's adopted v11f_sw fit)")
+                     help="fitted_params*.json to run at (default: the paper's adopted constants)")
     ap.add_argument("--reps", type=int, default=30, help="replicate runs (default 30, matches the paper)")
     args = ap.parse_args()
 
@@ -71,12 +71,12 @@ def main():
     print()
 
     if out_of_range:
-        print("WARNING: S/G=%.2f, H=%.2f is OUTSIDE the range of the 60 fitted samples "
+        print("WARNING: S/G=%.2f, H=%.2f is OUTSIDE the range of the 58 fitted samples "
               "(S/G %.1f-%.1f, H %.2f-%.2f)." % (args.sg, args.h, sg_lo, sg_hi, h_lo, h_hi))
         print("The model will still run, but this prediction is an extrapolation,")
         print("not interpolation within validated territory -- treat it accordingly.")
     else:
-        print("S/G and H are both within the range of the 60 fitted samples "
+        print("S/G and H are both within the range of the 58 fitted samples "
               "(S/G %.1f-%.1f, H %.2f-%.2f)." % (sg_lo, sg_hi, h_lo, h_hi))
         print("That means your feedstock's composition is interpolation, not")
         print("extrapolation -- it does not mean a sample this different from")

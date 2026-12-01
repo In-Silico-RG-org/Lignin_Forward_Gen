@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-stewart2009_poplar_f5h_acml.log",
+ "_held_out": [
+  "stewart2009_poplar_f5h_acml"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 190.59400989268286,
+ "k_bo4": 8.0,
+ "k_b5": 2.176683564969405,
+ "k_b1": 0.5425596540235804,
+ "k_bb": 28.26823222963494,
+ "k_55": 0.6405591188104828,
+ "k_4o5": 0.17342706222827453,
+ "k_bo4_nuc": 1.7818538289644692,
+ "k_nuc": 5.586995378479352
+}

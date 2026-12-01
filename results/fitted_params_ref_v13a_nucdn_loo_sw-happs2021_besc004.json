@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13a_nucdn_loo_sw-happs2021_besc004.log",
+ "_held_out": [
+  "happs2021_besc004"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 182.68861074019372,
+ "k_bo4": 8.0,
+ "k_b5": 2.179119768152825,
+ "k_b1": 0.5427526386598898,
+ "k_bb": 28.22631004308021,
+ "k_55": 0.6398438206745214,
+ "k_4o5": 0.17339177489160876,
+ "k_bo4_nuc": 1.7775294401057151,
+ "k_nuc": 5.586662321367177
+}
