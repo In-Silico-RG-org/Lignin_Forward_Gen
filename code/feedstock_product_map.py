@@ -169,7 +169,7 @@ def plot(Y, D, bars, pts, si=False):
     gs = fig.add_gridspec(3, 2, height_ratios=[1, 1.05, 0.55], hspace=0.48, wspace=0.18,
                           left=0.07, right=0.98, top=0.97 if si else 0.95, bottom=0.04 if si else 0.08)
     for col, (Z, title, cmap, lab) in enumerate([
-            (Y, "a  Monomers released by β-O-4 cleavage", "Blues", "monomer ceiling, % of aromatic units"),
+            (Y, "a  Monomers released by β-O-4 cleavage", "Blues", "monomer index, % of aromatic units"),
             (D, "b  Condensation: bonds that resist cleavage", "Reds", "condensed ring carbons per 100 units")]):
         ax = fig.add_subplot(gs[0, col])
         im = ax.contourf(SG_GRID, 100 * H_GRID, Z, levels=12, cmap=cmap)

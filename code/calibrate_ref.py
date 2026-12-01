@@ -45,6 +45,13 @@ B5_DONOR_BOUND = ("b5_s_donor", 0.01, 10.0)
 # The two eighth parameters already tested at v1.0.1 (SI S7, S11), redone here on the
 # expanded set at the adopted constants: the alpha-O-4 chain-joining ether and the
 # re-radicalised oligomer beta-beta. Same bounds as calibrate_full.py.
+# CONTINUOUS NUCLEATION (--continuous-nuc): the rate of a monomer-monomer coupling event
+# DURING growth. It replaces n_nuclei, which is a count of dimers decided before the run and
+# rounded to an integer; k_nuc is a rate, so the number of monomer-monomer encounters becomes
+# an outcome of the fit instead of a fixed quantity. Sweep at the two-stage optimum (docs/15,
+# 2026-11-27): beta-beta runs 1.4 -> 13.2 per 100 bonds at S/G 0 and 1.9 -> 14.8 at S/G 2 as
+# k_nuc goes 0.5 -> 30, smoothly and with no ceiling, so the bound is set wide around that.
+K_NUC_BOUND = ("k_nuc", 0.05, 100.0)
 AO4_BOUND = ("k_ao4", 0.005, 40.0)
 OLIGOBB_BOUND = ("oligo_bb", 1e-4, 5.0)
 
@@ -59,7 +66,16 @@ def unpack(x):
     return params
 
 
-def simulate(row, params, reps, seed_base=SEED_BASE):
+# Seed bases the objective is built from. One base (the historical default) makes the
+# objective a single Monte-Carlo realisation, and the located optimum is then partly tuned
+# to that realisation: measured 2026-11-29, the v12c optima lose 15-25 chi2 points when
+# re-scored at bases they never saw (results/seed_noise_v12c.log). Averaging the model
+# inventory over several DECORRELATED bases estimates the EXPECTED inventory instead and
+# drops the objective's variance by ~sqrt(M). 101000-505000 stay held out for scoring.
+SEED_BASES = [SEED_BASE]
+
+
+def simulate(row, params, reps, seed_base=None, seed_bases=None):
     inp = rs.sim_inputs(row)
     p = dict(params)
     p.update(FIXED)
@@ -68,10 +84,13 @@ def simulate(row, params, reps, seed_base=SEED_BASE):
     # seed offset by S/G as in calibrate_full (int(100*sg)) plus the H fraction so
     # two samples with equal S/G but different H do not share draws
     off = int(round(100 * inp["sg"])) + int(round(1000 * inp["pct_h"]))
-    for r in range(reps):
-        g = mfg.MiniForwardKMC(inp["sg"], n_target=N, params=p, seed=seed_base + r + off)
-        g.run()
-        gens.append(g)
+    if seed_bases is None:
+        seed_bases = [seed_base] if seed_base is not None else SEED_BASES
+    for sb in seed_bases:
+        for r in range(reps):
+            g = mfg.MiniForwardKMC(inp["sg"], n_target=N, params=p, seed=sb + r + off)
+            g.run()
+            gens.append(g)
     return rs.model_observables(gens)
 
 
@@ -120,6 +139,15 @@ def main():
                     help="sample_ids excluded from the fit and predicted afterwards")
     ap.add_argument("--tag", default="")
     ap.add_argument("--maxiter", type=int, default=400)
+    ap.add_argument("--seed-bases", type=int, nargs="*", default=None, metavar="BASE",
+                    help="build the objective from the model inventory averaged over these "
+                         "decorrelated seed bases (M x --reps runs per sample) instead of the "
+                         "single base %d. Use 7000 17000 27000 37000; 101000-505000 are kept "
+                         "held out for scoring." % SEED_BASE)
+    ap.add_argument("--simplex-step", type=float, default=0.4, metavar="D",
+                    help="initial Nelder-Mead simplex step in log space (default 0.4 = x1.49 per "
+                         "constant). Use a small value (e.g. 0.05) for a NESTED test started from "
+                         "an optimum, where the fit must not come out worse than its own start")
     ap.add_argument("--procs", type=int, default=1,
                     help="simulate the samples of each evaluation on N processes (same result)")
     ap.add_argument("--start", default=None,
@@ -130,6 +158,33 @@ def main():
                     help="fit k_ao4 as an eighth parameter (alpha-O-4 chain-joining ether)")
     ap.add_argument("--with-oligobb", action="store_true",
                     help="fit oligo_bb as an eighth parameter (re-radicalised oligomer beta-beta)")
+    ap.add_argument("--continuous-nuc", action="store_true",
+                    help="SINGLE-STAGE model with CONTINUOUS nucleation: no up-front burst, but "
+                         "monomer-monomer coupling fires throughout the run as its own reaction, "
+                         "at the fitted rate k_nuc, with the standing pool left at one free "
+                         "monomer as in the calibrated two-stage path. This is the single-stage "
+                         "construction that keeps the chemistry: the monomer-monomer events still "
+                         "go through _nucleate_one, so the Gani DFT pair specificity still "
+                         "applies (flattening the barrier table shifts the linkages by 0.90 "
+                         "points at S/G 2, against 1.05 in the two-stage model and EXACTLY ZERO "
+                         "in the --single-stage pool variant, where the barriers enter nowhere; "
+                         "docs/15 2026-11-27). Seven constants are fitted, k_nuc replacing "
+                         "n_nuclei, so beta-beta is no longer capped at n_nuclei/(N-1).")
+    ap.add_argument("--single-stage", action="store_true",
+                    help="SINGLE-STAGE model: no up-front nucleation burst. Monomer-monomer "
+                         "coupling happens throughout the run, so beta-beta forms continuously "
+                         "instead of being capped at n_nuclei/(N-1). n_nuclei and k_bo4_nuc are "
+                         "DROPPED from the free parameters: with nucleation_on = 0 both are "
+                         "provably inert (identical linkage fractions at n_nuclei = 1, 9.05 and "
+                         "40, and at k_bo4_nuc x0.1 and x10, same seeds; docs/15 2026-11-27), so "
+                         "leaving them free only wastes simplex dimensions. Five constants are "
+                         "fitted (k_b5, k_b1, k_bb, k_55, k_4o5) at a FIXED integer pool size, "
+                         "given by --fix pool_target=N. The pool size is load-bearing -- it sets "
+                         "the beta-beta level, the role n_nuclei plays in the two-stage model "
+                         "(beta-beta 7.0 -> 11.3 per 100 bonds as pool goes 2 -> 6 at S/G 1.5) -- "
+                         "and the generator rounds it to an integer, so it cannot be a simplex "
+                         "dimension without making the objective a staircase. It is determined by "
+                         "scanning pool = 2, 3, 4, 5 as separate fits and comparing chi2.")
     ap.add_argument("--fix", action="append", default=[], metavar="KEY=VALUE",
                     help="hold a generator parameter fixed for the whole fit, e.g. "
                          "--fix end_restricted=0 or --fix nucleation_on=0 --fix pool_target=2")
@@ -137,7 +192,7 @@ def main():
     if args.start:
         with open(args.start) as fh:
             X0.update({k: v for k, v in json.load(fh).items()
-                       if k in X0 or k in ("b5_s_donor", "k_ao4", "oligo_bb")})
+                       if k in X0 or k in ("b5_s_donor", "k_ao4", "oligo_bb", "k_nuc")})
     if args.with_b5_donor:
         BOUNDS.append(B5_DONOR_BOUND)
         X0.setdefault("b5_s_donor", 1.0)
@@ -147,9 +202,30 @@ def main():
     if args.with_oligobb:
         BOUNDS.append(OLIGOBB_BOUND)
         X0.setdefault("oligo_bb", 1e-4)
+    if args.continuous_nuc and args.single_stage:
+        ap.error("--continuous-nuc and --single-stage are two different constructions")
+    if args.continuous_nuc:
+        BOUNDS[:] = [b for b in BOUNDS if b[0] != "n_nuclei"] + [K_NUC_BOUND]
+        X0.setdefault("k_nuc", 8.0)
+        FIXED["nucleation_on"] = 0.0
+        FIXED["pool_target"] = 1.0
+        FIXED["n_nuclei"] = mfg.DEFAULT_PARAMS["n_nuclei"]   # inert without the burst
+    if args.single_stage:
+        drop = {"n_nuclei", "k_bo4_nuc"}
+        BOUNDS[:] = [b for b in BOUNDS if b[0] not in drop]
+        FIXED["nucleation_on"] = 0.0
+        # recorded explicitly so the log shows they were held, not silently defaulted
+        FIXED["n_nuclei"] = mfg.DEFAULT_PARAMS["n_nuclei"]
+        FIXED["k_bo4_nuc"] = mfg.DEFAULT_PARAMS["k_bo4_nuc"]
     for kv in args.fix:
         k, v = kv.split("=")
         FIXED[k] = float(v)
+    if args.single_stage and "pool_target" not in FIXED:
+        ap.error("--single-stage needs an explicit integer pool size, "
+                 "e.g. --fix pool_target=2 (the pool sets the beta-beta level)")
+    if args.seed_bases:
+        SEED_BASES[:] = list(args.seed_bases)
+
     global POOL
     if args.procs > 1:
         POOL = mp.get_context("fork").Pool(args.procs)   # forked after FIXED/BOUNDS are set
@@ -168,8 +244,10 @@ def main():
         lines.append(s); print(s); sys.stdout.flush()
 
     log("Calibration on the expanded reference set (ratios to beta-O-4)")
-    log("samples in fit: %d  held out: %s  reps: %d  N: %d  seed base: %d  source-weighted: %s"
-        % (len(rows), args.hold_out or "-", args.reps, N, SEED_BASE, args.source_weight))
+    log("samples in fit: %d  held out: %s  reps: %d  N: %d  seed bases: %s  "
+        "effective reps per sample: %d  source-weighted: %s"
+        % (len(rows), args.hold_out or "-", args.reps, N, SEED_BASES,
+           args.reps * len(SEED_BASES), args.source_weight))
     log("generator: %s" % os.path.relpath(mfg.__file__, os.path.join(HERE, os.pardir)))
     log("free parameters: %s  start: %s" % ([b[0] for b in BOUNDS], {k: round(v, 4) for k, v in X0.items()}))
     if FIXED:
@@ -186,7 +264,15 @@ def main():
         return L
 
     x0 = np.log([X0[name] for name, _, _ in BOUNDS])
-    simplex = [x0] + [x0 + np.eye(len(x0))[i] * 0.4 for i in range(len(x0))]
+    # Initial simplex step, in LOG space: 0.4 multiplies a constant by e^0.4 = 1.49 per vertex.
+    # That wide default is deliberate exploration for the 7-parameter fits (hence the multi-starts).
+    # It is WRONG for a nested test: adding an eighth constant at the 7-parameter optimum must not
+    # make the fit worse, but with 8 dimensions every initial vertex lands far from the optimum and
+    # on a Monte-Carlo-noisy objective the simplex can contract onto a worse region and stay there.
+    # That is what happened to the --with-ao4 refit of 2026-11-30 (job 33614: minimised 181.456
+    # against the 7-parameter 172.067). Use a small step for nested tests. Default unchanged, so
+    # every earlier fit in results/ reproduces.
+    simplex = [x0] + [x0 + np.eye(len(x0))[i] * args.simplex_step for i in range(len(x0))]
     res = minimize(loss, x0, method="Nelder-Mead",
                    options={"maxiter": args.maxiter, "xatol": 1e-2, "fatol": 1e-3,
                             "initial_simplex": np.array(simplex)})

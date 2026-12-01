@@ -52,6 +52,12 @@ N = 120                       # DP, as in calibrate_ref / calibrate_full
 INI_MONOS = 2
 SIM_TIME = 1.0e9              # growth stops on DP, not on time
 SEED_BASE = 7000
+# Seed averaging, added 2026-11-30 so the Lignin-KMC comparison can be fitted on the SAME
+# objective as the adopted generator fit (AC: "una sola tabla"). With several bases the
+# objective is the expected inventory over len(SEED_BASES) x reps runs per sample, exactly as
+# in calibrate_ref.py --seed-bases. Default stays the single base 7000, so every earlier KMC
+# fit in results/ reproduces unchanged.
+SEED_BASES = [SEED_BASE]
 FIT_REPS = 8
 
 # free parameters: multipliers on the DFT rates of six reaction classes (beta-O-4
@@ -114,12 +120,15 @@ def seed_offset(row):
 
 
 def evaluate(params, rows, reps, pool):
+    """reps runs per sample at EACH base in SEED_BASES, pooled; with one base this is the
+    historical behaviour, bit for bit (same seeds, same order)."""
     tasks, index = [], []
     for row in rows:
         pct_s = row["sg_ratio"] / (1.0 + row["sg_ratio"])
-        for r in range(reps):
-            tasks.append((row["sg_ratio"], pct_s, params, SEED_BASE + r + seed_offset(row)))
-            index.append(row["sample_id"])
+        for sb in SEED_BASES:
+            for r in range(reps):
+                tasks.append((row["sg_ratio"], pct_s, params, sb + r + seed_offset(row)))
+                index.append(row["sample_id"])
     outs = pool.map(run_one, tasks, chunksize=4) if pool else [run_one(t) for t in tasks]
     by = {}
     for sid, o in zip(index, outs):
@@ -152,9 +161,19 @@ def main():
     ap.add_argument("--source-weight", action="store_true")
     ap.add_argument("--hold-out", nargs="*", default=[])
     ap.add_argument("--procs", type=int, default=1)
+    ap.add_argument("--seed-bases", type=int, nargs="*", default=None, metavar="BASE",
+                    help="average the objective over these seed bases instead of the single base "
+                         "7000, as calibrate_ref.py --seed-bases does; reps runs are made at each "
+                         "base, so the objective is the expected inventory over "
+                         "len(bases) x reps runs per sample")
     ap.add_argument("--maxiter", type=int, default=400)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--start", default="",
+                    help="fitted_params JSON to start from (multi-start, 2026-11-25); default: all multipliers 1")
     args = ap.parse_args()
+    if args.seed_bases:
+        SEED_BASES[:] = args.seed_bases
+
 
     rows_all = rs.load_reference_set()
     rows = [r for r in rows_all if r["sample_id"] not in args.hold_out]
@@ -173,8 +192,10 @@ def main():
     log("Lignin-KMC calibration on the expanded reference set (ratios to beta-O-4)")
     log("ligninkmc rates from DEF_E_BARRIER_KCAL_MOL at %.2f K; free: six class multipliers "
         "(beta-O-4 pinned at 1) + add_rate" % TEMP)
-    log("samples in fit: %d  held out: %s  reps: %d  N: %d  seed base: %d  source-weighted: %s  procs: %d"
-        % (len(rows), args.hold_out or "-", args.reps, N, SEED_BASE, args.source_weight, args.procs))
+    log("samples in fit: %d  held out: %s  reps: %d  N: %d  seed bases: %s  effective reps per "
+        "sample: %d  source-weighted: %s  procs: %d"
+        % (len(rows), args.hold_out or "-", args.reps, N, SEED_BASES,
+           args.reps * len(SEED_BASES), args.source_weight, args.procs))
     log("NOTE: Lignin-KMC has no H monomer; samples' h_frac is ignored (max in set: %.2f)"
         % max([r["h_frac"] or 0.0 for r in rows_all]))
 
@@ -190,7 +211,12 @@ def main():
             log("  eval %3d  chi2=%.3f  best=%.3f  (%.0f s)" % (state["n"], L, state["best"], time.time() - state["t0"]))
         return L
 
-    x0 = np.log([X0[name] for name, _, _ in BOUNDS])
+    start = dict(X0)
+    if args.start:
+        with open(args.start) as fh:
+            start.update({k: v for k, v in json.load(fh).items() if k in X0})
+    log("start point: %s (%s)" % ({k: round(v, 4) for k, v in start.items()}, args.start or "default"))
+    x0 = np.log([start[name] for name, _, _ in BOUNDS])
     simplex = [x0] + [x0 + np.eye(len(x0))[i] * 0.7 for i in range(len(x0))]
     res = minimize(loss, x0, method="Nelder-Mead",
                    options={"maxiter": args.maxiter, "xatol": 1e-2, "fatol": 1e-3,

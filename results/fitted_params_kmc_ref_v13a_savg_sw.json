@@ -1,0 +1,13 @@
+{
+ "_note": "Lignin-KMC multipliers fitted on data/reference_inventories.csv; see calibration_kmc_ref_v13a_savg_sw.log",
+ "_held_out": [],
+ "_source_weighted": true,
+ "_chi2_eval": 349.699144619574,
+ "m_b5": 0.09754853614039023,
+ "m_b1": 0.03922430176905373,
+ "m_bb": 2.616171809996472,
+ "m_55": 2.632780084892461,
+ "m_5o4": 8.053218188053766,
+ "m_ao4": 4.850206720832378,
+ "add_rate": 165.7675508271986
+}

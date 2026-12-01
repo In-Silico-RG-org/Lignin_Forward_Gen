@@ -1,0 +1,22 @@
+Identifiability sweep on the expanded-set objective
+params: results/fitted_params_ref_v13a_nucdn_sw.json
+adopted: {'k_bo4': 8.0, 'k_b5': 2.1768, 'k_b1': 0.5431, 'k_bb': 28.3119, 'k_55': 0.6407, 'k_4o5': 0.1734, 'k_bo4_nuc': 1.1966, 'k_nuc': 5.5881}
+samples: 58  reps per evaluation: 8  seed bases for noise: 16  grid points: 9
+parameter set: continuous-nucleation (single-stage); k_nuc replaces n_nuclei
+swept: ['k_b5', 'k_b1', 'k_bb', 'k_55', 'k_4o5', 'k_bo4_nuc', 'k_nuc']
+held fixed: {'nucleation_on': 0.0, 'pool_target': 1.0, 'n_nuclei': 6.0}
+
+noise: 161 components; median sigma/|r| = 0.110
+
+constant       range              max|d|/s     rms lo     rms hi   verdict
+k_b5           [   0.05,     40]      246.6        5.1       52.5   determined
+k_b1           [   0.01,     20]      114.6        3.0       31.3   determined
+k_bb           [   0.05,     60]       14.9        4.5        0.8   determined
+k_55           [  0.005,     40]       75.9        1.9        8.5   determined
+k_4o5          [  0.005,     40]      437.3        1.7       36.7   determined
+k_bo4_nuc      [   0.02,     40]        6.1        0.4        1.5   determined
+k_nuc          [   0.05,    100]       80.5        6.8       32.2   determined
+
+Reading: max|d|/sigma is the largest movement of any observable, in units of its
+own run-to-run noise, anywhere in the constant's search range; rms lo/hi are the
+root-mean-square movements at the two ends of the range.

@@ -1,0 +1,10 @@
+adopted constants, 58 samples, 4 seed bases x 8 reps
+
+first chain seeded by                 chi2 (sw)    bb/100u    b5/100u
+a lone monomer (calibrated)             172.067       6.24       6.95
+a monomer-monomer event                 192.435       6.43       6.88
+
+delta: chi2 +20.368, beta-beta +0.19, beta-5 -0.07 per 100 units
+
+VALIDATION: the calibration log records chi2 = 184.349 at 30 reps for these constants;
+the lone-monomer column above is the same objective at 8 reps x 4 bases.

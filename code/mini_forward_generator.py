@@ -133,6 +133,9 @@ DEFAULT_PARAMS = {
     # ablated rather than merely asserted. See Lignin_BioChem/code/ablate_mechanisms.py
     "end_restricted": 1.0,   # beta-5/beta-1 acceptors limited to phenolic END units
     "nucleation_on": 1.0,    # run the up-front monomer-monomer nucleation phase
+    # seed the first chain with a monomer-monomer event rather than a lone monomer; only
+    # reachable when nucleation_on = 0, where the safety monomer fires in every run
+    "seed_by_nucleation": 0.0,
     # oo_true = 1 restricts 5-5 / 4-O-5 to PP (both partners in fragments of size
     # > 1). Default 0 = the calibrated inter-fragment channel, in which ~66% of
     # condensed events couple a free monomer through C5 (see the module NOTE).
@@ -358,6 +361,8 @@ class MiniForwardKMC:
         self.branch_points = 0
         self.n_nuclei_formed = 0   # nucleation dimers made in the up-front burst
         self.n_nucleation_events = 0  # ALL nucleation events (burst + continuous k_nuc)
+        self.n_chain_welds = 0        # 5-5 / 4-O-5 joining two fragments of size >= 2
+        self.n_monomer_condensed = 0  # 5-5 / 4-O-5 attaching a free monomer instead
         self.fired = {}       # debug: productive events by kind
         self.wasted = {}      # debug: selected-but-rejected events by kind
         # grass/palm extension bookkeeping (0 unless the extension params are set)
@@ -554,6 +559,21 @@ class MiniForwardKMC:
 
     def _bond(self, kind, a, b):
         """Record one bond of `kind` between units a and b."""
+        if kind in ("55", "4o5"):
+            # INSTRUMENTATION ONLY (2026-11-30), no effect on the model: classify this
+            # condensed bond by what it joins, because "welds that join two chains" and
+            # "a monomer attached through C5" are different claims and the manuscript
+            # makes the first one (Limits of the model). Sizes are taken BEFORE the union.
+            size = {}
+            for uid in self.units:
+                r = self.dsu.find(uid)
+                size[r] = size.get(r, 0) + 1
+            sa = size.get(self.dsu.find(a.uid), 1)
+            sb = size.get(self.dsu.find(b.uid), 1)
+            if sa >= 2 and sb >= 2:
+                self.n_chain_welds += 1
+            else:
+                self.n_monomer_condensed += 1
         self.dsu.union(a.uid, b.uid)
         self.bonds[kind] += 1
         a.deg += 1
@@ -722,7 +742,16 @@ class MiniForwardKMC:
                     break
                 self.n_nuclei_formed += 1
         if self.n_introduced == 0:            # safety: ensure something exists
-            self._new_monomer()
+            # With the up-front burst off (nucleation_on = 0) this is not a rare safeguard any
+            # more: it fires in EVERY run, so every molecule carries one chain seeded by a lone
+            # monomer, which can never make a beta-beta. seed_by_nucleation = 1 seeds that first
+            # chain with a monomer-monomer event instead, to test whether the lone-monomer seed
+            # biases beta-beta downwards (docs/15, 2026-11-30). Default 0 = the calibrated path.
+            if self.p.get("seed_by_nucleation", 0.0) >= 0.5:
+                if not self._nucleate_one():
+                    self._new_monomer()
+            else:
+                self._new_monomer()
         # endwise growth phase: pool_target ~1 keeps chains linear
         steps = 0
         while steps < max_steps:
@@ -759,6 +788,8 @@ class MiniForwardKMC:
                 "unreacted_sidechain_per100": 100.0 * unreacted / n_units if n_units else 0.0,
                 "n_nuclei_formed": self.n_nuclei_formed,
                 "n_nucleation_events": self.n_nucleation_events,
+                "n_chain_welds": self.n_chain_welds,
+                "n_monomer_condensed": self.n_monomer_condensed,
                 "pca_frac": self.n_pca / n_units if n_units else 0.0,
                 "n_tricin": self.n_tricin}
 
