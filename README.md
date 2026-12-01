@@ -15,8 +15,7 @@ boldly calibrate where no model has calibrated before.
 
 ## Paper
 
-> M. Y. Combariza and A. F. Combariza, *Predicting lignin linkage distributions
-> across feedstocks with a chemically calibrated forward generator* (submitted to
+> M. Y. Combariza and A. F. Combariza, *From monolignols to lignin structures: building lignin one radical coupling at a time* (submitted to
 > *ACS Sustainable Chemistry & Engineering*).
 
 If you use this software, please cite the paper and the archived release (see
