@@ -1,0 +1,20 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loso_sw-sette.log",
+ "_held_out": [
+  "sette2011_norwayspruce_mwl",
+  "sette2011_blackspruce_mwl",
+  "sette2011_norwayspruce_emal",
+  "sette2011_beech_mwl",
+  "sette2013_norwayspruce_qqhsqc"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 177.73296928422616,
+ "k_bo4": 8.0,
+ "k_b5": 1.939584936838752,
+ "k_b1": 0.3532105049648729,
+ "k_bb": 18.741294464214583,
+ "k_55": 0.6424758052763373,
+ "k_4o5": 0.2127962256795925,
+ "n_nuclei": 7.839173010955763,
+ "k_bo4_nuc": 0.7545219563048773
+}

@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-ralph2012_poplar_c3h14_cel.log",
+ "_held_out": [
+  "ralph2012_poplar_c3h14_cel"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 202.68776305654845,
+ "k_bo4": 8.0,
+ "k_b5": 1.970002103699139,
+ "k_b1": 0.45492370888848815,
+ "k_bb": 31.968064093986357,
+ "k_55": 0.5913902486829004,
+ "k_4o5": 0.16510472726916825,
+ "n_nuclei": 7.7487425884245456,
+ "k_bo4_nuc": 1.3642645171148977
+}

@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 """
 feedstock_yield_screen.py -- theoretical aromatic yields of real feedstocks, computed on
-molecules built by the forward generator at the adopted constants
-(results/adopted_params.json).
+molecules built by the forward generator at the adopted constants (v1.1.1, _v11e source-
+weighted fit, results/fitted_params_ref_v11f_sw.json).
 
 For each feedstock (S/G and H fraction from data/reference_inventories.csv) the generator
 builds REPS molecules of N = 120 units. Every bond is recorded with its two partners
@@ -44,7 +44,7 @@ N, REPS, SEED = 120, 30, 91000
 # (13C-quant + HSQC-quant, anchors and semi-quantitative HSQC excluded): 67.5 (range 59.8-84.5).
 # The rest are linkages the model does not build; ether cleavage does not cut them.
 KEEP6 = 0.675
-PARAMS = json.load(open(os.path.join(REPO, "results", "adopted_params.json")))
+PARAMS = json.load(open(os.path.join(REPO, "results", "fitted_params_ref_v11f_sw.json")))
 PARAMS = {k: v for k, v in PARAMS.items() if not k.startswith("_")}
 
 # (sample_id in the reference set, short label, group). Anchors excluded (no single source).

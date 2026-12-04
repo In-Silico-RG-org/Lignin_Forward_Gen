@@ -1,9 +1,5 @@
 # results/ — index
 
-**This index predates the adopted model.** The adopted constants are `adopted_params.json`, and
-the files behind the paper are listed in the repository `README.md`; the "current" labels below
-refer to earlier versions.
-
 Every file here was produced by a script in `code/` (or `runs/cluster/`) and is committed with
 it. This index says which generator version and which data each file belongs to, and
 whether it is **current**, **superseded** (kept so the paper's history can be checked), or a

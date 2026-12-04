@@ -1,0 +1,12 @@
+
+constant: 6 parameters, source-weighted 391.0, unweighted 1054.0
+  by ratio (weighted): {'b5': np.float64(290.5), 'bb': np.float64(51.3), 'b1': np.float64(22.7), 'c55': np.float64(5.1), 'c4o5': np.float64(19.9), 'dc': np.float64(1.5)}
+  leave one sample out: unweighted 1177.8 (0 terms not predictable)
+  leave one source out: unweighted 1237.2 (0 terms not predictable)
+
+linear in S fraction: 10 parameters, source-weighted 147.1, unweighted 536.4
+  by ratio (weighted): {'b5': np.float64(47.9), 'bb': np.float64(51.0), 'b1': np.float64(22.3), 'c55': np.float64(5.1), 'c4o5': np.float64(19.9), 'dc': np.float64(0.8)}
+  leave one sample out: unweighted 662.6 (0 terms not predictable)
+  leave one source out: unweighted 711.3 (0 terms not predictable)
+
+generator, adopted, by ratio (weighted): {'b5': 80.5, 'bb': 51.3, 'b1': 22.0, 'c55': 1.2, 'c4o5': 23.2, 'dc': 6.1}

@@ -93,6 +93,14 @@ overwrites its log and constants, so use a new tag to keep them.
 | Unseen seed bases, the starts of the fit | `python code/seed_noise_v12c.py --tags nucdn --also results/fitted_params_ref_v13a_{nucdn,bbup,s0}_sw.json results/fitted_params_ref_v11g_sw.json --out-tag NEW` | compare with `results/seed_noise_v13a.log` |
 | Identifiability | `python code/identifiability_ref.py --continuous-nuc --params results/fitted_params_ref_v13a_nucdn_sw.json --tag _v13a_nucdn_sw` | `results/identifiability_ref_v13a_nucdn_sw.{log,csv}` |
 | Products of depolymerization | `python code/feedstock_product_map.py` | `results/feedstock_product_map.json`, `results/figures/feedstock_product_map.{png,pdf}` |
+| Ring types of every dimer after β-O-4 cleavage (same seeds as the product map) | `python code/feedstock_dimer_rings_ordered.py` | `results/feedstock_dimer_rings_ordered.json` |
+| Where the χ² of 184.3 comes from, by source and ratio | `python code/chi2_decomposition.py` | printed; the bar chart goes to `manuscript/figures/` (run `mkdir -p manuscript/figures` first) |
+| R² of each ratio: straight line, generator, Lignin-KMC | `python code/r2_by_ratio.py > results/r2_by_ratio.log` | `results/r2_by_ratio.log` |
+| Naive baselines (constant, straight line in S fraction), in sample and cross-validated | `python code/baseline_regression.py > results/baseline_regression.log` | `results/baseline_regression.log` |
+| Mixtures of molecule lengths, constants not refitted | `python code/score_mixtures.py > results/score_mixtures.log` | `results/score_mixtures.log` |
+| Grow long molecules, cut to the measured length, score | `python code/score_grow_and_cut.py > results/score_grow_and_cut.log` | `results/score_grow_and_cut.log` |
+| Lignin-KMC as distributed, no fitted parameter, χ² 17,149 | `python code/score_kmc_unfitted.py > results/score_kmc_unfitted.log` (needs `ligninkmc`) | `results/score_kmc_unfitted.log` |
+| Lignin-KMC with independent replicates | `python code/score_kmc_independent.py > results/score_kmc_independent.log` (needs `ligninkmc`) | `results/score_kmc_independent.log` |
 
 ### Refits (minutes on 24 cores for a fit, hours for one fold on one core)
 
@@ -115,7 +123,7 @@ BEST=results/fitted_params_ref_v13a_nucdn_sw.json
 | Eighth constant oligomer β-β, χ² 189.2 | `... $ONE --start $BEST --with-oligobb --tag _v13a_oligobb` | `_v13a_oligobb` |
 | One leave-one-sample-out fold | `python code/calibrate_ref.py $ONE --hold-out SAMPLE --start $BEST --tag _v13a_nucdn_loo_sw-SAMPLE` | `_v13a_nucdn_loo_sw-*` |
 | One leave-one-source-out fold (no `--start`) | `python code/calibrate_ref.py $ONE --hold-out SAMPLE1 SAMPLE2 ... --tag _v13a_nucdn_loso_sw-SOURCE` | `_v13a_nucdn_loso_sw-*` |
-| Lignin-KMC, χ² 349.7 | `python code/calibrate_kmc_ref.py --procs 24 $OBJ --tag _v13a_savg_sw` (needs `ligninkmc`) | `results/*_kmc_ref_v13a_savg_sw.*` |
+| Lignin-KMC, seven parameters fitted, χ² 276.8 (best of six starts, 276.8–572.3) | `python code/calibrate_kmc_ref.py --procs 24 $OBJ --tag _v14i_s1_sw` (needs `ligninkmc`); other starts: tags `_v14i_{def,j0,j1,re,s0}_sw` | `results/*_kmc_ref_v14i_*_sw.*` |
 
 `...` is `python code/calibrate_ref.py --procs 24`. Each tag gives
 `results/calibration_ref<tag>.log` and `results/fitted_params_ref<tag>.json`. The samples

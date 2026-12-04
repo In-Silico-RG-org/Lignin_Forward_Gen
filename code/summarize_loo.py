@@ -7,7 +7,7 @@ Collect leave-one-sample-out fold logs written by calibrate_ref.py / calibrate_k
 of the corresponding full fit, plus the sums and their ratio.
 
     python code/summarize_loo.py 'results/loo16/calibration_ref_loo-*.log' results/calibration_ref.log
-    python code/summarize_loo.py 'results/calibration_ref_v13a_nucdn_loo_sw-*.log' results/calibration_ref_v13a_nucdn_sw.log
+    python code/summarize_loo.py 'results/loo60/calibration_ref_loo_sw-*.log' results/calibration_ref_v60_sw.log
 """
 import glob
 import re

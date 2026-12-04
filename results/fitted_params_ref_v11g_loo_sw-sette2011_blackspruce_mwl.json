@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-sette2011_blackspruce_mwl.log",
+ "_held_out": [
+  "sette2011_blackspruce_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 200.200191150689,
+ "k_bo4": 8.0,
+ "k_b5": 2.1118707604757345,
+ "k_b1": 0.4299733504461652,
+ "k_bb": 29.35722076125863,
+ "k_55": 0.6598109356422082,
+ "k_4o5": 0.14177359623105612,
+ "n_nuclei": 7.984045396123658,
+ "k_bo4_nuc": 1.4091139070515832
+}

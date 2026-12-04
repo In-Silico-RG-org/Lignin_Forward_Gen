@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-balakshin2016_eurograndis.log",
+ "_held_out": [
+  "balakshin2016_eurograndis"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 200.27496372901848,
+ "k_bo4": 8.0,
+ "k_b5": 2.1137149079088395,
+ "k_b1": 0.4299063630830958,
+ "k_bb": 29.277531731462087,
+ "k_55": 0.6601287817852725,
+ "k_4o5": 0.1417721385874017,
+ "n_nuclei": 8.001583408912222,
+ "k_bo4_nuc": 1.426787125064035
+}

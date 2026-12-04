@@ -6,8 +6,8 @@ Table 2 has to put every row in one column, but some fits were made at the singl
 fitted_params json at the four fitting bases with --eval-reps replicates, which is exactly the
 "chi2 at 30 reps" line calibrate_ref.py prints, so the numbers are directly comparable.
 
-    python code/score_at_bases.py results/fitted_params_ref_v13c_twostage.json --two-stage
-    python code/score_at_bases.py results/adopted_params.json   # must give 184.349
+    python code/score_at_bases.py results/fitted_params_ref_v11g_sw.json --two-stage
+    python code/score_at_bases.py results/fitted_params_ref_v13a_nucdn_sw.json   # must give 184.349
 """
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

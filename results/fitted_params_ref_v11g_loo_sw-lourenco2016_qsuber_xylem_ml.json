@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-lourenco2016_qsuber_xylem_ml.log",
+ "_held_out": [
+  "lourenco2016_qsuber_xylem_ml"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 195.74823631122473,
+ "k_bo4": 8.0,
+ "k_b5": 2.1115339095683257,
+ "k_b1": 0.43180727815742437,
+ "k_bb": 29.264201205456914,
+ "k_55": 0.6620719887393979,
+ "k_4o5": 0.14168742531482725,
+ "n_nuclei": 7.964913991523165,
+ "k_bo4_nuc": 1.4005895477146826
+}

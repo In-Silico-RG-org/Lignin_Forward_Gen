@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-dou2018_willow_wood_wcw.log",
+ "_held_out": [
+  "dou2018_willow_wood_wcw"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 179.17774231270104,
+ "k_bo4": 8.0,
+ "k_b5": 1.9605565552426072,
+ "k_b1": 0.501740274981007,
+ "k_bb": 29.1761578698601,
+ "k_55": 0.5372024295561366,
+ "k_4o5": 0.1698479815544237,
+ "n_nuclei": 7.909527486383154,
+ "k_bo4_nuc": 1.2523684525209067
+}

@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-sette2011_norwayspruce_emal.log",
+ "_held_out": [
+  "sette2011_norwayspruce_emal"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 199.5998587516553,
+ "k_bo4": 8.0,
+ "k_b5": 2.115957595850944,
+ "k_b1": 0.42968594284682954,
+ "k_bb": 29.118939219302796,
+ "k_55": 0.6595797095390429,
+ "k_4o5": 0.14179704665706197,
+ "n_nuclei": 7.982811907936722,
+ "k_bo4_nuc": 1.4142133330800122
+}

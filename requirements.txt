@@ -14,3 +14,6 @@ ligninkmc
 # The generator is seeded and does not depend on those exact versions, but the
 # Nelder-Mead calibration can land on a marginally different optimum under a
 # different scipy.
+
+# Optional, only for drawing structures (code/structure_from_run.py):
+#   rdkit

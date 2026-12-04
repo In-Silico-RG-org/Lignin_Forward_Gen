@@ -1,0 +1,27 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loso_sw-balakshin.log",
+ "_held_out": [
+  "balakshin2016_birch",
+  "balakshin2016_redoak",
+  "balakshin2016_sweetgum",
+  "balakshin2016_redmaple",
+  "balakshin2016_egrandis",
+  "balakshin2016_redalder",
+  "balakshin2016_cottonwood",
+  "balakshin2016_acacia",
+  "balakshin2016_eglobulus",
+  "balakshin2016_enitens",
+  "balakshin2016_eurograndis",
+  "balakshin2016_ebenthamii"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 176.91515237029472,
+ "k_bo4": 8.0,
+ "k_b5": 2.2880455904378234,
+ "k_b1": 0.4297105476491293,
+ "k_bb": 13.581225935219727,
+ "k_55": 0.6259163114271595,
+ "k_4o5": 0.1946199684306027,
+ "n_nuclei": 9.12411885724428,
+ "k_bo4_nuc": 0.8136481350746818
+}

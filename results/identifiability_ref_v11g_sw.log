@@ -1,0 +1,19 @@
+Identifiability sweep on the expanded-set objective
+params: results/fitted_params_ref_v11g_sw.json
+adopted: {'k_bo4': 8.0, 'k_b5': 2.1137, 'k_b1': 0.4286, 'k_bb': 29.3435, 'k_55': 0.6605, 'k_4o5': 0.1418, 'n_nuclei': 7.9749, 'k_bo4_nuc': 1.1626}
+samples: 58  reps per evaluation: 8  seed bases for noise: 16  grid points: 9
+
+noise: 161 components; median sigma/|r| = 0.100
+
+constant       range              max|d|/s     rms lo     rms hi   verdict
+k_b5           [   0.05,     40]      164.5        5.2       40.2   determined
+k_b1           [   0.01,     20]      137.3        2.7       39.2   determined
+k_bb           [   0.05,     60]       23.3        8.7        1.1   determined
+k_55           [  0.005,     40]       83.9        1.9        9.2   determined
+k_4o5          [  0.005,     40]      686.2        1.5       58.4   determined
+n_nuclei       [      1,     30]      320.4       13.9       81.2   determined
+k_bo4_nuc      [   0.02,     40]       12.9        0.3        3.6   determined
+
+Reading: max|d|/sigma is the largest movement of any observable, in units of its
+own run-to-run noise, anywhere in the constant's search range; rms lo/hi are the
+root-mean-square movements at the two ends of the range.

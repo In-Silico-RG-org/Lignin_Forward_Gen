@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Leave-one-source-out summary: reads ALL held-out samples of each fold log (summarize_loo.py
 reads only the first) and compares with the in-sample chi2 of the full fit, per source and total.
-    python code/summarize_loso.py 'results/calibration_ref_v13a_nucdn_loso_sw-*.log' results/calibration_ref_v13a_nucdn_sw.log
+    python code/summarize_loso.py 'results/calibration_ref_v11g_loso_sw-*.log' results/calibration_ref_v11g_sw.log
 """
 import glob, re, sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])

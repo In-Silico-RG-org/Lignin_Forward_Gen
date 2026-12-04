@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loso_sw-rosado.log",
+ "_held_out": [
+  "rosado2023_citrus_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 201.47234249873026,
+ "k_bo4": 8.0,
+ "k_b5": 2.0372226435538585,
+ "k_b1": 0.3197831773741478,
+ "k_bb": 17.316294969392658,
+ "k_55": 0.61677923727687,
+ "k_4o5": 0.16582330943312346,
+ "n_nuclei": 7.809902425501757,
+ "k_bo4_nuc": 0.989305539399052
+}

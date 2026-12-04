@@ -531,7 +531,7 @@ class MiniForwardKMC:
         # continuous nucleation: needs room for two more monomers
         if p.get("k_nuc", 0.0) > 0.0 and self.n_introduced + 2 <= self.n_target:
             # chain starts are a property of the whole simulated system: twice the monomers give
-            # twice the meetings. Factor 1 at the calibration size, N = 120.
+            # twice the meetings (AC, 2026-12-01). Factor 1 at the calibration size, N = 120.
             props["nuc"] = p["k_nuc"] * self.n_target / p.get("nuc_ref_size", 120.0)
 
         total = sum(props.values())

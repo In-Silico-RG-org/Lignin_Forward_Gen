@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-balakshin2016_ebenthamii.log",
+ "_held_out": [
+  "balakshin2016_ebenthamii"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 199.5178688129095,
+ "k_bo4": 8.0,
+ "k_b5": 2.1147925728126684,
+ "k_b1": 0.4289733099894085,
+ "k_bb": 29.053694464536616,
+ "k_55": 0.6611085295054147,
+ "k_4o5": 0.14175015079758446,
+ "n_nuclei": 7.974458712365225,
+ "k_bo4_nuc": 1.4108052080412532
+}

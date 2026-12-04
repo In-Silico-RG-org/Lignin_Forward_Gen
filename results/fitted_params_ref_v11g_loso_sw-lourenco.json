@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loso_sw-lourenco.log",
+ "_held_out": [
+  "lourenco2016_qsuber_xylem_ml"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 185.83754908002228,
+ "k_bo4": 8.0,
+ "k_b5": 2.069294522306665,
+ "k_b1": 0.40093437465579235,
+ "k_bb": 19.314856619589797,
+ "k_55": 0.644215614847919,
+ "k_4o5": 0.16054435224712713,
+ "n_nuclei": 9.984682133050969,
+ "k_bo4_nuc": 0.6920521488061069
+}

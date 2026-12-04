@@ -31,6 +31,7 @@ import json
 import os
 import sys
 import time
+import zlib
 from multiprocessing import Pool
 
 import numpy as np
@@ -59,6 +60,10 @@ SEED_BASE = 7000
 # fit in results/ reproduces unchanged.
 SEED_BASES = [SEED_BASE]
 FIT_REPS = 8
+# run_kmc(random_seed=s) reseeds numpy with s + step at every step (the package's testing option),
+# so runs with consecutive seeds share their random numbers shifted by one step. With --independent
+# numpy is seeded once per run and run_kmc draws freely: reproducible and independent.
+INDEPENDENT = [False]
 
 # free parameters: multipliers on the DFT rates of six reaction classes (beta-O-4
 # pinned at 1) and the monomer-addition rate. Bounds in log space are generous.
@@ -91,13 +96,17 @@ def run_one(args):
     """One polymerization; returns the bond counts and the unit count."""
     sg, pct_s, params, seed = args
     rates = scaled_rates(params)
-    np.random.seed(seed)
+    if INDEPENDENT[0]:
+        np.random.seed(zlib.crc32(("%d-%.4f" % (seed, sg)).encode()) & 0xffffffff)
+    else:
+        np.random.seed(seed)
     draw = np.random.rand(INI_MONOS)
     mons = create_initial_monomers(pct_s, draw)
     events = create_initial_events(mons, rates)
     state = create_initial_state(events, mons)
     events.append(Event(GROW, [], rate=params["add_rate"]))
-    res = run_kmc(rates, state, events, n_max=N, t_max=SIM_TIME, random_seed=seed, sg_ratio=sg)
+    res = run_kmc(rates, state, events, n_max=N, t_max=SIM_TIME,
+                  random_seed=None if INDEPENDENT[0] else seed, sg_ratio=sg)
     bonds = analyze_adj_matrix(res[ADJ_MATRIX])[BONDS]
     return dict(bonds), len(res[MONO_LIST])
 
@@ -157,6 +166,8 @@ def source_weights(rows, by_source):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--reps", type=int, default=FIT_REPS)
+    ap.add_argument("--independent", action="store_true",
+                    help="independent random numbers in every run (see INDEPENDENT)")
     ap.add_argument("--eval-reps", type=int, default=30)
     ap.add_argument("--source-weight", action="store_true")
     ap.add_argument("--hold-out", nargs="*", default=[])
@@ -179,6 +190,7 @@ def main():
     rows = [r for r in rows_all if r["sample_id"] not in args.hold_out]
     held = [r for r in rows_all if r["sample_id"] in args.hold_out]
     weights = source_weights(rows, args.source_weight)
+    INDEPENDENT[0] = args.independent      # before the pool forks
     tag = args.tag or ("_sw" if args.source_weight else "") + \
         ("_ho-" + "-".join(args.hold_out) if args.hold_out else "")
     if not os.path.isdir(OUT):
@@ -196,6 +208,7 @@ def main():
         "sample: %d  source-weighted: %s  procs: %d"
         % (len(rows), args.hold_out or "-", args.reps, N, SEED_BASES,
            args.reps * len(SEED_BASES), args.source_weight, args.procs))
+    log("independent replicates: %s" % args.independent)
     log("NOTE: Lignin-KMC has no H monomer; samples' h_frac is ignored (max in set: %.2f)"
         % max([r["h_frac"] or 0.0 for r in rows_all]))
 

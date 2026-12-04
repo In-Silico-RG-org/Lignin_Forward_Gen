@@ -1,0 +1,15 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_sw_oligobb.log",
+ "_held_out": [],
+ "_source_weighted": true,
+ "_chi2_eval": 204.66120238944208,
+ "k_bo4": 8.0,
+ "k_b5": 2.0515772939155177,
+ "k_b1": 0.4201535199395259,
+ "k_bb": 34.71285043359398,
+ "k_55": 0.631980401776225,
+ "k_4o5": 0.15109723976293862,
+ "n_nuclei": 7.764616728332362,
+ "k_bo4_nuc": 1.2476184720216577,
+ "oligo_bb": 0.00010651590717901167
+}

@@ -71,12 +71,12 @@ def main():
     print()
 
     if out_of_range:
-        print("WARNING: S/G=%.2f, H=%.2f is OUTSIDE the range of the 58 fitted samples "
+        print("WARNING: S/G=%.2f, H=%.2f is OUTSIDE the range of the 60 fitted samples "
               "(S/G %.1f-%.1f, H %.2f-%.2f)." % (args.sg, args.h, sg_lo, sg_hi, h_lo, h_hi))
         print("The model will still run, but this prediction is an extrapolation,")
         print("not interpolation within validated territory -- treat it accordingly.")
     else:
-        print("S/G and H are both within the range of the 58 fitted samples "
+        print("S/G and H are both within the range of the 60 fitted samples "
               "(S/G %.1f-%.1f, H %.2f-%.2f)." % (sg_lo, sg_hi, h_lo, h_hi))
         print("That means your feedstock's composition is interpolation, not")
         print("extrapolation -- it does not mean a sample this different from")

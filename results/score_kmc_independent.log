@@ -1,0 +1,12 @@
+softwood unfitted N=100 runs=20: {'55': 0.0, '5o4': 0.0, 'ao4': 0.0, 'b1': 0.0, 'b5': 64.2, 'bb': 0.8, 'bo4': 35.0}
+softwood unfitted N=100 runs=20: {'55': 0.0, '5o4': 0.0, 'ao4': 0.0, 'b1': 0.1, 'b5': 67.2, 'bb': 0.6, 'bo4': 32.2}
+softwood unfitted N=100 runs=100: {'55': 0.0, '5o4': 0.0, 'ao4': 0.0, 'b1': 0.1, 'b5': 66.7, 'bb': 0.6, 'bo4': 32.7}
+softwood unfitted N=120 runs=20: {'55': 0.0, '5o4': 0.0, 'ao4': 0.0, 'b1': 0.0, 'b5': 64.4, 'bb': 0.7, 'bo4': 35.0}
+softwood unfitted N=120 runs=20: {'55': 0.0, '5o4': 0.0, 'ao4': 0.0, 'b1': 0.0, 'b5': 67.1, 'bb': 0.5, 'bo4': 32.3}
+softwood unfitted N=120 runs=100: {'55': 0.0, '5o4': 0.0, 'ao4': 0.0, 'b1': 0.1, 'b5': 66.6, 'bb': 0.5, 'bo4': 32.9}
+unfitted: chi2 17149.1 at 120 independent runs per sample; softwood anchor {'ao4': 0.0, 'b1': 0.0, 'b5': 65.8, 'bb': 0.5, 'bo4': 32.8, 'c4o5': 0.0, 'c55': 0.0, 'dc': 65.8}
+fitted_s1: chi2 290.6 at 120 independent runs per sample; softwood anchor {'ao4': 0.0, 'b1': 0.3, 'b5': 17.0, 'bb': 0.9, 'bo4': 80.5, 'c4o5': 0.0, 'c55': 0.1, 'dc': 17.2}
+fitted_s0: chi2 331.7 at 120 independent runs per sample; softwood anchor {'ao4': 0.0, 'b1': 0.1, 'b5': 16.7, 'bb': 0.9, 'bo4': 81.3, 'c4o5': 0.1, 'c55': 0.0, 'dc': 16.9}
+fitted_re: chi2 339.7 at 120 independent runs per sample; softwood anchor {'ao4': 0.0, 'b1': 0.0, 'b5': 16.9, 'bb': 0.9, 'bo4': 81.1, 'c4o5': 0.1, 'c55': 0.0, 'dc': 17.1}
+unfitted at 30 runs per base: 15528.8 16663.6 17273.1 16678.5 17591.5
+fitted_s1 at 30 runs per base: 290.4 296.0 285.1 282.6 298.4

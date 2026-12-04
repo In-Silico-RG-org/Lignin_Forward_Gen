@@ -1,0 +1,21 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loso_sw-rencoret.log",
+ "_held_out": [
+  "rencoret2019_olive_mwl",
+  "rencoret2019_olive_wcw",
+  "rencoret2009_paulownia_mwl",
+  "rencoret2011_eglobulus_1mo_mwl",
+  "rencoret2011_eglobulus_18mo_mwl",
+  "rencoret2011_eglobulus_9y_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 174.28213723846957,
+ "k_bo4": 8.0,
+ "k_b5": 1.8287119185997947,
+ "k_b1": 0.2966432835161925,
+ "k_bb": 21.016876327996915,
+ "k_55": 0.606455306612555,
+ "k_4o5": 0.20593011907903183,
+ "n_nuclei": 8.628490119670257,
+ "k_bo4_nuc": 0.8559699659868858
+}

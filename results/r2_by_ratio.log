@@ -1,0 +1,6 @@
+ratio  n | OLS line | weighted R2: line, generator, Lignin-KMC
+b5    58 |  0.75 |  0.84  0.72  0.74
+bb    58 |  0.03 |  0.01  0.00 -1.02
+b1    28 |  0.10 |  0.02  0.03 -4.06
+dc    13 |  0.42 |  0.44 -3.09 -9.86
+beta-beta/beta-O-4, S/G > 0, median: Happs 0.158 (n=21), other sources 0.077 (n=30)

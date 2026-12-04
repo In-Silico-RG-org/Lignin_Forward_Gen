@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-rencoret2019_olive_wcw.log",
+ "_held_out": [
+  "rencoret2019_olive_wcw"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 205.40578306507243,
+ "k_bo4": 8.0,
+ "k_b5": 1.9559725048666285,
+ "k_b1": 0.45817063744686304,
+ "k_bb": 31.967363897460064,
+ "k_55": 0.588840389286045,
+ "k_4o5": 0.16943203834577394,
+ "n_nuclei": 7.74138059738666,
+ "k_bo4_nuc": 1.3477695688850955
+}

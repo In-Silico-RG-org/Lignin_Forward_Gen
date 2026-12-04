@@ -1,0 +1,11 @@
+58 samples, 3600 units per sample and base; adopted constants, no refit
+grown 120 cut no    target  0 | Ln  58.6 Lw   99.6 cut 0.00 per 100 units | fit  184.3 | unused 195.0 193.2 197.6 195.8 182.2 mean 192.8 sd 6.1 | bo4 73.5 b5 6.9 bb 6.3 b1 3.7 c55 2.8 c4o5 5.0
+grown 240 cut no    target  0 | Ln 130.6 Lw  224.1 cut 0.00 per 100 units | fit  179.4 | unused 190.2 176.4 186.1 189.5 185.5 mean 185.5 sd 5.5 | bo4 73.7 b5 6.6 bb 6.5 b1 3.7 c55 3.1 c4o5 5.7
+grown 120 cut bo4   target 15 | Ln  15.0 Lw   40.6 cut 4.96 per 100 units | fit  189.3 | unused 195.5 200.7 199.4 196.8 186.4 mean 195.8 sd 5.6 | bo4 68.6 b5 6.9 bb 6.3 b1 3.7 c55 2.8 c4o5 5.0
+grown 120 cut bo4   target 10 | Ln  10.0 Lw   26.8 cut 8.29 per 100 units | fit  201.9 | unused 204.1 215.4 209.0 206.1 198.4 mean 206.6 sd 6.3 | bo4 65.2 b5 6.9 bb 6.3 b1 3.7 c55 2.8 c4o5 5.0
+grown 120 cut any   target 15 | Ln  15.0 Lw   40.0 cut 4.96 per 100 units | fit  183.4 | unused 197.5 192.7 198.6 191.1 182.5 mean 192.5 sd 6.4 | bo4 69.8 b5 6.6 bb 6.0 b1 3.5 c55 2.6 c4o5 4.8
+grown 120 cut any   target 10 | Ln  10.0 Lw   26.0 cut 8.29 per 100 units | fit  183.8 | unused 196.0 192.4 198.8 191.2 181.5 mean 192.0 sd 6.6 | bo4 67.3 b5 6.3 bb 5.8 b1 3.4 c55 2.5 c4o5 4.6
+grown 240 cut bo4   target 15 | Ln  15.0 Lw   58.0 cut 5.90 per 100 units | fit  185.4 | unused 194.8 181.6 192.8 195.4 187.4 mean 190.4 sd 5.8 | bo4 67.8 b5 6.6 bb 6.5 b1 3.7 c55 3.1 c4o5 5.7
+grown 240 cut bo4   target 10 | Ln  10.0 Lw   35.0 cut 9.23 per 100 units | fit  198.4 | unused 206.4 194.0 206.2 208.4 197.2 mean 202.4 sd 6.4 | bo4 64.5 b5 6.6 bb 6.5 b1 3.7 c55 3.1 c4o5 5.7
+grown 240 cut any   target 15 | Ln  15.0 Lw   55.3 cut 5.90 per 100 units | fit  180.6 | unused 191.3 177.6 188.2 191.2 184.4 mean 186.5 sd 5.7 | bo4 69.4 b5 6.2 bb 6.1 b1 3.5 c55 2.9 c4o5 5.4
+grown 240 cut any   target 10 | Ln  10.0 Lw   33.1 cut 9.23 per 100 units | fit  180.4 | unused 189.9 177.8 190.3 188.9 182.8 mean 185.9 sd 5.5 | bo4 66.9 b5 5.9 bb 5.9 b1 3.3 c55 2.8 c4o5 5.2

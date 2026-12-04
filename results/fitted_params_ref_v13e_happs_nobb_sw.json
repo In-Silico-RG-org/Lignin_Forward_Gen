@@ -1,0 +1,14 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v13e_happs_nobb_sw.log",
+ "_held_out": [],
+ "_source_weighted": true,
+ "_chi2_eval": 173.07992137101232,
+ "k_bo4": 8.0,
+ "k_b5": 2.1778257967441514,
+ "k_b1": 0.5431950228164334,
+ "k_bb": 28.322558739368702,
+ "k_55": 0.6407511657490754,
+ "k_4o5": 0.17334713607045732,
+ "k_bo4_nuc": 1.783266338602194,
+ "k_nuc": 5.587528127887678
+}

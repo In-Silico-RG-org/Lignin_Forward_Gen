@@ -1,0 +1,6 @@
+58 samples, 3600 units per sample and base, chain starts scaled with length, no refit
+case              Ln     Lw |      fit | five unused bases                           mean    sd | mean per 100 units over samples
+lit (15,1.8)    15.1   27.1 |    236.2 | 217.1 228.6 232.4 245.5 213.4              227.4  12.8 | bo4 69.9 b5 7.2 bb 7.3 b1 3.2 c55 1.9 c4o5 3.1
+lit (12,2.5)    12.6   30.3 |    267.9 | 269.6 253.7 252.2 295.7 265.6              267.4  17.5 | bo4 68.4 b5 7.0 bb 8.0 b1 3.1 c55 1.8 c4o5 3.0
+lit (12,6.2)    14.7   69.0 |    261.1 | 250.3 233.0 260.6 275.1 253.4              254.5  15.3 | bo4 68.8 b5 6.9 bb 8.0 b1 3.1 c55 2.0 c4o5 3.5
+mono 120       120.0  120.0 |    184.3 | 195.0 193.2 197.6 195.8 182.2              192.8   6.1 | bo4 73.5 b5 6.9 bb 6.3 b1 3.7 c55 2.8 c4o5 5.0

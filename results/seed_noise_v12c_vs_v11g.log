@@ -1,0 +1,19 @@
+Seed-noise check on the v12c continuous-nucleation candidates
+samples: 58  reps per sample: 30  held-out seed bases: [101000, 202000, 303000, 404000, 505000]
+fitting base (what the printed _chi2_eval used): 7000
+
+tag        model       fit_base    101000    202000    303000    404000    505000      mean      sd
+nucdn      cnuc          173.83    191.76    196.96    199.11    199.69    183.19    194.14    6.87
+s0         cnuc          182.82    199.05    194.09    201.63    204.10    198.84    199.54    3.73
+v11g       two-stage     202.71    193.20    191.67    204.34    200.70    210.75    200.13    7.91
+v12a_p2    pool          190.99    565.87    565.81    563.97    554.75    559.45    561.97    4.81
+
+paired differences against the lowest held-out mean (same five bases):
+
+lowest held-out mean: nucdn (194.14 +- 6.87)
+within-set sd (objective noise across seed bases): 3.73 - 7.91
+spread of held-out means across candidates: 367.83
+correlation, fitting-base chi2 vs held-out mean: 0.196
+  s0         vs nucdn         +5.40 +-  3.05 (sem)   t =  1.77, 4 df
+  v11g       vs nucdn         +5.99 +-  5.65 (sem)   t =  1.06, 4 df
+  v12a_p2    vs nucdn       +367.83 +-  3.76 (sem)   t = 97.74, 4 df

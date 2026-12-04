@@ -1,0 +1,17 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loso_sw-wang.log",
+ "_held_out": [
+  "wangdeuss2021_birch_mwl",
+  "wangdeuss2021_pine_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 197.7795101060548,
+ "k_bo4": 8.0,
+ "k_b5": 2.055070762123829,
+ "k_b1": 0.38651282434044465,
+ "k_bb": 19.611236217608493,
+ "k_55": 0.6782945614458539,
+ "k_4o5": 0.13823773358689556,
+ "n_nuclei": 9.767450390820605,
+ "k_bo4_nuc": 0.7241148057937148
+}

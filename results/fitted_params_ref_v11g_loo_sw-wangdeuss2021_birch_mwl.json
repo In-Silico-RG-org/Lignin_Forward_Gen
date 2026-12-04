@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loo_sw-wangdeuss2021_birch_mwl.log",
+ "_held_out": [
+  "wangdeuss2021_birch_mwl"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 208.09673245211587,
+ "k_bo4": 8.0,
+ "k_b5": 2.1125624167923274,
+ "k_b1": 0.4296629057740487,
+ "k_bb": 29.0191531020589,
+ "k_55": 0.6609044905288051,
+ "k_4o5": 0.1417854282928607,
+ "n_nuclei": 7.965159604797834,
+ "k_bo4_nuc": 1.4059812973789139
+}

@@ -1,0 +1,152 @@
+Lignin-KMC calibration on the expanded reference set (ratios to beta-O-4)
+ligninkmc rates from DEF_E_BARRIER_KCAL_MOL at 298.15 K; free: six class multipliers (beta-O-4 pinned at 1) + add_rate
+samples in fit: 58  held out: -  reps: 8  N: 120  seed bases: [7000, 17000, 27000, 37000]  effective reps per sample: 32  source-weighted: True  procs: 24
+NOTE: Lignin-KMC has no H monomer; samples' h_frac is ignored (max in set: 0.31)
+start point: {'m_b5': 0.1208, 'm_b1': 0.9392, 'm_bb': 0.7921, 'm_55': 2.1379, 'm_5o4': 1.2198, 'm_ao4': 1.5727, 'add_rate': 14.2461} (results/fitted_params_kmc_ref_v60j_s0_sw.json)
+  eval  10  chi2=528.789  best=455.732  (482 s)
+  eval  20  chi2=457.678  best=455.732  (956 s)
+  eval  30  chi2=331.300  best=331.300  (1435 s)
+  eval  40  chi2=346.366  best=328.283  (1930 s)
+  eval  50  chi2=334.367  best=321.635  (2421 s)
+  eval  60  chi2=331.124  best=321.635  (2913 s)
+  eval  70  chi2=323.687  best=319.140  (3405 s)
+  eval  80  chi2=322.397  best=319.140  (3897 s)
+  eval  90  chi2=320.192  best=317.493  (4390 s)
+  eval 100  chi2=318.452  best=316.701  (4884 s)
+  eval 110  chi2=316.979  best=316.061  (5378 s)
+  eval 120  chi2=316.270  best=315.008  (5873 s)
+  eval 130  chi2=316.107  best=315.008  (6367 s)
+  eval 140  chi2=315.748  best=315.008  (6862 s)
+  eval 150  chi2=315.099  best=315.008  (7356 s)
+  eval 160  chi2=315.008  best=314.704  (7852 s)
+  eval 170  chi2=314.977  best=314.704  (8346 s)
+  eval 180  chi2=314.985  best=314.699  (8841 s)
+  eval 190  chi2=314.878  best=314.680  (9336 s)
+  eval 200  chi2=314.687  best=314.680  (9832 s)
+  eval 210  chi2=314.680  best=314.668  (10327 s)
+  eval 220  chi2=314.668  best=314.668  (10821 s)
+
+fitted params: {'m_b5': 0.1075, 'm_b1': 0.2081, 'm_bb': 7.6178, 'm_55': 0.4003, 'm_5o4': 1.5364, 'm_ao4': 0.9698, 'add_rate': 166.9729}
+minimised chi2 = 314.668 (227 evals, 11168 s)
+
+chi2 at 30 reps: 322.172 over 58 samples, 161 terms
+sample                               S/G   chi2  z per ratio (model - measured)/sigma
+anchor_softwood                     0.00  22.07  b5:-0.04 bb:-1.76 b1:-1.99 c55:-3.80 c4o5:-0.75
+balakshin2016_birch                 3.02  36.72  b5:+0.16 bb:+3.71 b1:-4.53 dc:-1.56
+balakshin2016_redoak                2.13  17.32  b5:+0.48 bb:+2.49 b1:-1.71 dc:-2.82
+balakshin2016_sweetgum              1.61  19.37  b5:+0.67 bb:+0.05 b1:-2.80 dc:-3.33
+balakshin2016_redmaple              1.20  18.28  b5:+0.26 bb:-1.26 b1:-2.86 dc:-2.91
+balakshin2016_egrandis              2.00  25.34  b5:+0.34 bb:+2.11 b1:-3.65 dc:-2.73
+balakshin2016_redalder              1.37  16.41  b5:+1.50 bb:+0.77 b1:-1.83 dc:-3.20
+balakshin2016_cottonwood            1.41  12.89  b5:-0.37 bb:-0.17 b1:-2.75 dc:-2.27
+balakshin2016_acacia                1.15  14.20  b5:+1.47 bb:+0.04 b1:-1.91 dc:-2.89
+balakshin2016_eglobulus             2.73  16.60  b5:+1.69 bb:+1.33 b1:-2.69 dc:-2.18
+balakshin2016_enitens               2.59  11.51  b5:+0.76 bb:+0.73 b1:-2.77 dc:-1.65
+balakshin2016_eurograndis           1.76  20.07  b5:+2.33 bb:+0.42 b1:-2.72 dc:-2.66
+balakshin2016_ebenthamii            1.85  23.73  b5:+3.32 bb:+0.44 b1:-2.74 dc:-2.24
+capanema2005_egrandis               1.72  75.67  b5:+1.16 bb:+1.84 b1:-6.40 c55:-1.50 c4o5:-4.38 dc:-2.92
+sette2011_norwayspruce_mwl          0.00   7.73  b5:+0.04 bb:-2.46 b1:-1.30
+sette2011_blackspruce_mwl           0.00  25.65  b5:-1.11 bb:-4.82 b1:-1.10
+sette2011_norwayspruce_emal         0.00   7.65  b5:+0.53 bb:-0.85 b1:-2.58
+sette2011_beech_mwl                 1.67  29.08  b5:+3.16 bb:-2.91 b1:-3.26
+sette2013_norwayspruce_qqhsqc       0.00  39.34  b5:-1.93 bb:-5.75 b1:-1.59
+rencoret2019_olive_mwl              0.90  13.03  b5:-3.42 bb:-0.70 b1:-0.93
+rencoret2019_olive_wcw              1.00   8.17  b5:-2.83 bb:-0.39
+rencoret2009_paulownia_mwl          0.66  29.58  b5:-2.46 bb:-3.24 b1:-3.61
+rencoret2011_eglobulus_1mo_mwl      1.33  15.07  b5:-0.03 bb:-2.67 b1:-2.82
+rencoret2011_eglobulus_18mo_mwl     2.70  17.89  b5:+1.16 bb:-1.68 b1:-3.70
+rencoret2011_eglobulus_9y_mwl       3.17  14.77  b5:+1.14 bb:-0.39 b1:-3.65
+rosado2023_citrus_mwl               0.60  20.98  b5:-3.09 bb:-1.91 b1:-2.80
+lourenco2016_qsuber_xylem_ml        1.20  10.44  b5:-1.49 bb:+0.85 b1:-2.74
+wangdeuss2021_birch_mwl             2.00   1.87  b5:-1.02 bb:-0.91
+wangdeuss2021_pine_mwl              0.00  19.26  b5:-3.70 bb:-2.36
+stewart2009_poplar_wt_acml          2.24  13.58  b5:+3.25 bb:-0.03 b1:-1.74
+stewart2009_poplar_f5h_acml        38.00  15.25  b5:+0.04 bb:+3.08 b1:-2.40
+ralph2012_poplar_wt_cel             1.70   1.59  b5:+1.07 bb:+0.67
+ralph2012_poplar_c3h14_cel          3.60  17.37  b5:-1.32 bb:+3.95
+peng2021_poplar_ck_del              2.82   3.92  b5:+1.96 bb:+0.29
+peng2021_poplar_c3h_del             2.48   8.22  b5:+2.87 bb:-0.11
+dou2018_willow_wood_wcw             2.00   3.38  b5:+1.80 bb:+0.40
+happs2021_besc004                   1.60  16.30  b5:-0.98 bb:-3.92
+happs2021_besc021                   0.89  33.57  b5:-1.98 bb:-5.44
+happs2021_besc036                   1.90   9.75  b5:-0.15 bb:-3.12
+happs2021_besc075                   2.10   9.60  b5:-0.47 bb:-3.06
+happs2021_besc095                   1.50  10.34  b5:-0.02 bb:-3.22
+happs2021_besc096                   2.10   5.62  b5:+0.87 bb:-2.21
+happs2021_besc140                   1.70  11.20  b5:+0.71 bb:-3.27
+happs2021_besc169                   1.20  15.48  b5:+0.11 bb:-3.93
+happs2021_besc173                   1.10  23.55  b5:-1.32 bb:-4.67
+happs2021_besc182                   1.80  10.63  b5:-0.78 bb:-3.17
+happs2021_besc217                   1.70  12.59  b5:-0.32 bb:-3.53
+happs2021_besc219                   2.30  15.55  b5:+1.86 bb:-3.48
+happs2021_besc255                   1.80  13.17  b5:-1.14 bb:-3.44
+happs2021_besc282                   1.10  42.88  b5:-4.13 bb:-5.09
+happs2021_besc322                   2.20   8.68  b5:+1.10 bb:-2.73
+happs2021_besc334                   2.30  15.07  b5:+0.03 bb:-3.88
+happs2021_besc388                   0.94  34.49  b5:-2.88 bb:-5.12
+happs2021_besc841                   2.40  10.25  b5:+1.11 bb:-3.00
+happs2021_besc853                   2.40  11.58  b5:+1.60 bb:-3.00
+happs2021_besc863                   1.40  15.79  b5:+1.09 bb:-3.82
+happs2021_besc883                   2.30  12.39  b5:+2.42 bb:-2.55
+happs2021_nist_pine                 0.00  30.73  b5:-4.16 bb:-3.66
+
+model per 100 units at the fitted multipliers (30 reps):
+sample                               S/G    bo4    b5    bb    b1   5-5   4O5   aO4    DC
+anchor_softwood                     0.00   78.7  18.8   1.2   0.0   0.2   0.4   0.0  19.6
+balakshin2016_birch                 3.02   76.3   3.7   9.6   0.4   0.0   8.1   0.0  11.8
+balakshin2016_redoak                2.13   79.8   4.6   7.3   0.4   0.0   6.5   0.0  11.2
+balakshin2016_sweetgum              1.61   81.0   5.7   6.3   0.3   0.0   5.5   0.0  11.2
+balakshin2016_redmaple              1.20   81.7   7.4   5.2   0.2   0.0   4.4   0.0  11.9
+balakshin2016_egrandis              2.00   81.0   4.4   6.8   0.4   0.0   6.0   0.0  10.4
+balakshin2016_redalder              1.37   81.4   6.2   5.9   0.2   0.0   5.1   0.0  11.3
+balakshin2016_cottonwood            1.41   81.5   5.7   6.0   0.3   0.0   5.2   0.0  10.8
+balakshin2016_acacia                1.15   81.8   7.8   5.0   0.1   0.0   4.2   0.0  12.0
+balakshin2016_eglobulus             2.73   78.1   4.7   8.2   0.4   0.0   6.5   0.0  11.3
+balakshin2016_enitens               2.59   78.9   5.0   7.7   0.3   0.0   6.4   0.0  11.5
+balakshin2016_eurograndis           1.76   80.7   5.6   6.4   0.3   0.0   5.5   0.0  11.2
+balakshin2016_ebenthamii            1.85   81.2   5.5   6.3   0.3   0.0   5.4   0.0  10.9
+capanema2005_egrandis               1.72   80.9   5.5   6.4   0.3   0.0   5.6   0.0  11.1
+sette2011_norwayspruce_mwl          0.00   78.7  18.8   1.2   0.0   0.2   0.4   0.0  19.6
+sette2011_blackspruce_mwl           0.00   78.7  18.8   1.2   0.0   0.2   0.4   0.0  19.6
+sette2011_norwayspruce_emal         0.00   78.7  18.8   1.2   0.0   0.2   0.4   0.0  19.6
+sette2011_beech_mwl                 1.67   80.7   5.6   6.5   0.3   0.0   5.7   0.0  11.3
+sette2013_norwayspruce_qqhsqc       0.00   78.7  18.8   1.2   0.0   0.2   0.4   0.0  19.6
+rencoret2019_olive_mwl              0.90   83.8   8.5   3.7   0.1   0.0   3.0   0.0  11.5
+rencoret2019_olive_wcw              1.00   83.6   7.8   4.1   0.1   0.0   3.3   0.0  11.1
+rencoret2009_paulownia_mwl          0.66   83.9   9.7   3.0   0.2   0.0   2.3   0.0  12.0
+rencoret2011_eglobulus_1mo_mwl      1.33   81.3   6.3   5.9   0.2   0.0   5.1   0.0  11.4
+rencoret2011_eglobulus_18mo_mwl     2.70   78.3   4.9   8.0   0.3   0.0   6.5   0.0  11.4
+rencoret2011_eglobulus_9y_mwl       3.17   75.8   3.2  10.0   0.4   0.0   8.4   0.0  11.7
+rosado2023_citrus_mwl               0.60   83.8  10.1   2.9   0.1   0.0   2.2   0.0  12.3
+lourenco2016_qsuber_xylem_ml        1.20   81.7   7.4   5.2   0.2   0.0   4.4   0.0  11.9
+wangdeuss2021_birch_mwl             2.00   81.0   4.4   6.8   0.4   0.0   6.0   0.0  10.4
+wangdeuss2021_pine_mwl              0.00   78.7  18.8   1.2   0.0   0.2   0.4   0.0  19.6
+stewart2009_poplar_wt_acml          2.24   79.9   4.9   7.2   0.3   0.0   6.5   0.0  11.4
+stewart2009_poplar_f5h_acml        38.00   74.3   0.1  12.1   0.7   0.0   2.8   0.0   2.9
+ralph2012_poplar_wt_cel             1.70   80.8   5.5   6.5   0.3   0.0   5.6   0.0  11.1
+ralph2012_poplar_c3h14_cel          3.60   76.4   2.5  10.0   0.5   0.0   8.6   0.0  11.0
+peng2021_poplar_ck_del              2.82   76.9   4.2   9.1   0.3   0.0   7.4   0.0  11.6
+peng2021_poplar_c3h_del             2.48   79.0   5.6   7.3   0.3   0.0   6.4   0.0  12.0
+dou2018_willow_wood_wcw             2.00   81.0   4.4   6.8   0.4   0.0   6.0   0.0  10.4
+happs2021_besc004                   1.60   81.2   5.7   6.2   0.3   0.0   5.4   0.0  11.2
+happs2021_besc021                   0.89   83.9   8.5   3.7   0.1   0.0   3.0   0.0  11.4
+happs2021_besc036                   1.90   81.2   5.1   6.4   0.3   0.0   5.6   0.0  10.7
+happs2021_besc075                   2.10   80.0   4.5   7.2   0.4   0.0   6.5   0.0  11.0
+happs2021_besc095                   1.50   81.9   5.6   6.0   0.2   0.0   5.1   0.0  10.8
+happs2021_besc096                   2.10   80.0   4.5   7.2   0.4   0.0   6.5   0.0  11.0
+happs2021_besc140                   1.70   80.8   5.5   6.5   0.3   0.0   5.6   0.0  11.1
+happs2021_besc169                   1.20   81.7   7.4   5.2   0.2   0.0   4.4   0.0  11.9
+happs2021_besc173                   1.10   82.5   7.8   4.7   0.1   0.0   3.8   0.0  11.6
+happs2021_besc182                   1.80   80.8   5.5   6.4   0.3   0.0   5.5   0.0  11.1
+happs2021_besc217                   1.70   80.8   5.5   6.5   0.3   0.0   5.6   0.0  11.1
+happs2021_besc219                   2.30   79.9   5.2   7.0   0.3   0.0   6.4   0.0  11.6
+happs2021_besc255                   1.80   80.8   5.5   6.4   0.3   0.0   5.5   0.0  11.1
+happs2021_besc282                   1.10   82.5   7.8   4.7   0.1   0.0   3.8   0.0  11.6
+happs2021_besc322                   2.20   80.1   4.6   7.2   0.3   0.0   6.4   0.0  11.1
+happs2021_besc334                   2.30   79.9   5.2   7.0   0.3   0.0   6.4   0.0  11.6
+happs2021_besc388                   0.94   83.9   8.2   3.8   0.1   0.0   3.1   0.0  11.2
+happs2021_besc841                   2.40   79.4   5.4   7.2   0.3   0.0   6.4   0.0  11.9
+happs2021_besc853                   2.40   79.4   5.4   7.2   0.3   0.0   6.4   0.0  11.9
+happs2021_besc863                   1.40   81.6   5.9   5.9   0.3   0.0   5.0   0.0  11.0
+happs2021_besc883                   2.30   79.9   5.2   7.0   0.3   0.0   6.4   0.0  11.6
+happs2021_nist_pine                 0.00   78.7  18.8   1.2   0.0   0.2   0.4   0.0  19.6

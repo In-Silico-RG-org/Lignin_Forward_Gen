@@ -19,7 +19,7 @@ def table(name):
 
 A = table("calibration_ref_v13a_nucdn_sw.log")
 T = table("calibration_ref_v13c_twostage.log")
-K = table("calibration_kmc_ref_v13a_savg_sw.log")
+K = table("calibration_kmc_ref_v13d_s1_sw.log")
 for n, d in (("one stage", A), ("two stages", T), ("Lignin-KMC", K)):
     per = sorted(c / len(z) for _, c, z in d.values())
     print("\n== %s: %d samples, %d terms, unweighted chi2 %.1f; per term median %.2f range %.2f-%.2f"

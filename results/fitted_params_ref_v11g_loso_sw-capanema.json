@@ -1,0 +1,16 @@
+{
+ "_note": "ratio-to-beta-O-4 fit on data/reference_inventories.csv; see calibration_ref_v11g_loso_sw-capanema.log",
+ "_held_out": [
+  "capanema2005_egrandis"
+ ],
+ "_source_weighted": true,
+ "_chi2_eval": 147.50885523413947,
+ "k_bo4": 8.0,
+ "k_b5": 2.2492818332653055,
+ "k_b1": 0.30637965139133805,
+ "k_bb": 24.15792712607884,
+ "k_55": 0.6816143073129493,
+ "k_4o5": 0.17511989118531182,
+ "n_nuclei": 8.679712225206776,
+ "k_bo4_nuc": 0.5612803363314194
+}
