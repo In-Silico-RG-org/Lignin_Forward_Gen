@@ -23,7 +23,7 @@ comparison with Lignin-KMC, the reference data and every result log of the paper
 
 ## Paper
 
-> S. D. Vargas, M. Y. Combariza, W. M. Castro and A. F. Combariza, *From monolignols to lignin structures: building lignin one radical coupling at a time* (submitted to
+> S. D. Vargas, M. Y. Combariza, W. M. Castro and A. F. Combariza, *From monolignols to lignin structures, one radical coupling at a time: ranking feedstocks for depolymerization* (submitted to
 > *ACS Sustainable Chemistry & Engineering*).
 
 If you use this software, please cite the paper and the archived release (see
