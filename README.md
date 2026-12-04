@@ -1,21 +1,29 @@
 # Lignin_Forward_Gen
 
-A minimal, transparent **forward** generator that predicts the
-native lignin inter-unit **linkage inventory** (β-O-4, β-5, β-β, β-1, 5-5, 4-O-5)
-from monomer composition (S/G ratio and H fraction) alone. Unlike *backward*
-generators, which are given target bond fractions and reproduce them, this generator
-evolves structure from radical-coupling propensities, so the linkage distribution is
-an emergent *output*.
+A forward generator that builds complete lignin structures from the monolignols a
+plant supplies, one radical coupling at a time. Its only inputs are the S/G ratio and the
+H fraction; the inter-unit linkage inventory (β-O-4, β-5, β-β, β-1, 5-5, 4-O-5) is an
+*output*, not a target.
+
+Three rules of radical coupling define it: only phenolic chain ends accept an incoming
+monomer, β-β forms only between two monomers (the chain start), and β-1 needs an end
+that already carries a β-O-4. Seven coupling constants, calibrated on 58 native lignins
+from 13 sources (161 measured ratios to β-O-4, quantitative ¹³C and HSQC NMR), give a
+source-weighted χ² of 184.3, against 17,149 for Lignin-KMC used as distributed and 276.8
+for Lignin-KMC refitted by us to the same data with the same number of constants. The
+constants predict held-out samples, held-out sources (1.12 times the fitted error) and
+ten of eleven lignins never used in the fit.
+
+Because the structures are explicit, they can be cut at any bond: cutting every β-O-4
+gives the monomers, dimers (with their ring types) and oligomers each feedstock
+releases, and ranks feedstocks in the order measured by reductive fractionation.
 
 This repository contains the generator, its calibration and validation scripts, the
-cross-generator comparison harness, and the reference data and result logs
-supporting the paper below. Its continuing mission: to explore strange new
-feedstocks, to seek out new linkage distributions and new condensations, to
-boldly calibrate where no model has calibrated before.
+comparison with Lignin-KMC, the reference data and every result log of the paper below.
 
 ## Paper
 
-> M. Y. Combariza and A. F. Combariza, *From monolignols to lignin structures: building lignin one radical coupling at a time* (submitted to
+> M. Y. Combariza, W. M. Castro, S. D. Vargas and A. F. Combariza, *From monolignols to lignin structures: building lignin one radical coupling at a time* (submitted to
 > *ACS Sustainable Chemistry & Engineering*).
 
 If you use this software, please cite the paper and the archived release (see
@@ -167,7 +175,7 @@ Please cite the paper and this software (`CITATION.cff`).
 
 ```bibtex
 @software{lignin_forward_gen,
-  author  = {Combariza, Marianny Y. and Combariza, Aldo F.},
+  author  = {Combariza, Marianny Y. and Vargas, Sebasti{\'a}n D. and Combariza, Aldo F.},
   title   = {Lignin\_Forward\_Gen: a forward generator for
              lignin linkage distributions},
   year    = {2026},
@@ -179,5 +187,3 @@ Please cite the paper and this software (`CITATION.cff`).
 ## Contact
 
 Aldo F. Combariza — <aldo.combariza@unisucre.edu.co>
-
-Live long, and reproduce.
