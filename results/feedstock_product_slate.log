@@ -1,0 +1,198 @@
+Spruce (softwood)            1.2s  sum 100.000  monomers 21.93 (map 21.93)  dimers 13.92 (map 13.92)  x/bo4 0.319
+    dimer 4o5 G>G                1.86
+    dimer 55 G-G                 2.00
+    dimer b1 G>G                 1.39
+    dimer b5 G>G                 7.14
+    dimer bb G-G                 1.53
+    monomer G                   21.93
+    oligo 5-10                   1.46
+    tetramer                     1.83
+    trimer                       6.29
+    unmodelled                  54.57
+    unmodelled dimer             7.72
+    unmodelled oligo 11-30       4.46
+    unmodelled oligo 5-10       24.06
+    unmodelled tetramer          8.00
+    unmodelled trimer           10.33
+    unmodelled units if their x bonds were cut:
+      dimer 4o5 G>G              1.86
+      dimer 55 G-G               4.39
+      dimer b1 G>G               1.86
+      dimer b5 G>G               6.36
+      dimer bb G-G               1.39
+      monomer G                 21.46
+      oligo 11-30                0.15
+      oligo 5-10                 3.43
+      tetramer                   4.83
+      trimer                     8.83
+Birch (hardwood)             0.9s  sum 100.000  monomers 30.50 (map 30.50)  dimers 14.39 (map 14.39)  x/bo4 0.317
+    dimer 4o5 G>G                0.36
+    dimer 4o5 G>H                0.03
+    dimer 4o5 H>G                0.06
+    dimer 4o5 H>H                0.03
+    dimer 4o5 S>G                1.28
+    dimer 4o5 S>H                0.19
+    dimer 55 G-G                 0.42
+    dimer 55 G-H                 0.03
+    dimer b1 G>G                 0.11
+    dimer b1 G>S                 0.39
+    dimer b1 H>S                 0.06
+    dimer b1 S>G                 0.53
+    dimer b1 S>H                 0.06
+    dimer b1 S>S                 2.14
+    dimer b5 G>G                 0.28
+    dimer b5 H>G                 0.03
+    dimer b5 S>G                 2.97
+    dimer b5 S>H                 0.33
+    dimer bb G-G                 0.08
+    dimer bb G-S                 1.36
+    dimer bb H-S                 0.25
+    dimer bb S-S                 3.42
+    monomer G                    4.37
+    monomer H                    0.57
+    monomer S                   25.56
+    oligo 5-10                   0.07
+    tetramer                     0.22
+    trimer                       3.00
+    unmodelled                  51.82
+    unmodelled dimer            13.19
+    unmodelled oligo 11-30       0.83
+    unmodelled oligo 5-10       13.35
+    unmodelled tetramer          9.94
+    unmodelled trimer           14.50
+    unmodelled units if their x bonds were cut:
+      dimer 4o5 G>G              0.47
+      dimer 4o5 G>H              0.03
+      dimer 4o5 H>G              0.03
+      dimer 4o5 S>G              2.28
+      dimer 4o5 S>H              0.28
+      dimer 55 G-G               0.94
+      dimer 55 G-H               0.08
+      dimer b1 G>G               0.25
+      dimer b1 G>S               0.22
+      dimer b1 H>S               0.08
+      dimer b1 S>G               0.39
+      dimer b1 S>H               0.11
+      dimer b1 S>S               2.25
+      dimer b5 G>G               0.47
+      dimer b5 G>H               0.03
+      dimer b5 H>G               0.06
+      dimer b5 S>G               2.31
+      dimer b5 S>H               0.33
+      dimer bb G-G               0.19
+      dimer bb G-H               0.06
+      dimer bb G-S               1.06
+      dimer bb H-S               0.11
+      dimer bb S-S               3.28
+      monomer G                  5.74
+      monomer H                  0.64
+      monomer S                 24.96
+      oligo 5-10                 0.29
+      tetramer                   0.72
+      trimer                     4.17
+Poplar C3H-down (31 % H)     0.9s  sum 100.000  monomers 27.25 (map 27.25)  dimers 13.39 (map 13.39)  x/bo4 0.318
+    dimer 4o5 G>G                0.08
+    dimer 4o5 G>H                0.17
+    dimer 4o5 H>G                0.11
+    dimer 4o5 H>H                0.33
+    dimer 4o5 S>G                0.47
+    dimer 4o5 S>H                1.03
+    dimer 55 G-G                 0.06
+    dimer 55 G-H                 0.44
+    dimer 55 H-H                 0.50
+    dimer b1 G>H                 0.11
+    dimer b1 G>S                 0.17
+    dimer b1 H>G                 0.11
+    dimer b1 H>H                 0.08
+    dimer b1 H>S                 0.36
+    dimer b1 S>G                 0.14
+    dimer b1 S>H                 0.28
+    dimer b1 S>S                 1.14
+    dimer b5 G>G                 0.11
+    dimer b5 G>H                 0.53
+    dimer b5 H>G                 0.25
+    dimer b5 H>H                 0.56
+    dimer b5 S>G                 0.94
+    dimer b5 S>H                 1.94
+    dimer bb G-G                 0.06
+    dimer bb G-H                 0.22
+    dimer bb G-S                 0.47
+    dimer bb H-H                 0.11
+    dimer bb H-S                 0.97
+    dimer bb S-S                 1.64
+    monomer G                    2.78
+    monomer H                    7.04
+    monomer S                   17.43
+    oligo 5-10                   0.42
+    tetramer                     1.44
+    trimer                       4.08
+    unmodelled                  53.42
+    unmodelled dimer            11.58
+    unmodelled oligo 11-30       1.50
+    unmodelled oligo 5-10       18.28
+    unmodelled tetramer          9.39
+    unmodelled trimer           12.67
+    unmodelled units if their x bonds were cut:
+      dimer 4o5 G>G              0.06
+      dimer 4o5 G>H              0.28
+      dimer 4o5 H>G              0.25
+      dimer 4o5 H>H              0.42
+      dimer 4o5 S>G              0.53
+      dimer 4o5 S>H              1.61
+      dimer 55 G-G               0.14
+      dimer 55 G-H               0.89
+      dimer 55 H-H               1.08
+      dimer b1 G>G               0.06
+      dimer b1 G>H               0.08
+      dimer b1 G>S               0.19
+      dimer b1 H>G               0.14
+      dimer b1 H>H               0.19
+      dimer b1 H>S               0.47
+      dimer b1 S>G               0.28
+      dimer b1 S>H               0.58
+      dimer b1 S>S               1.06
+      dimer b5 G>G               0.11
+      dimer b5 G>H               0.31
+      dimer b5 H>G               0.28
+      dimer b5 H>H               0.94
+      dimer b5 S>G               0.89
+      dimer b5 S>H               1.75
+      dimer bb G-G               0.08
+      dimer bb G-H               0.14
+      dimer bb G-S               0.56
+      dimer bb H-H               0.22
+      dimer bb H-S               1.42
+      dimer bb S-S               1.42
+      monomer G                  2.61
+      monomer H                  6.78
+      monomer S                 18.69
+      oligo 5-10                 0.82
+      tetramer                   2.22
+      trimer                     5.88
+Poplar F5H-up (S/G 38)       0.8s  sum 100.000  monomers 39.06 (map 39.06)  dimers 10.86 (map 10.86)  x/bo4 0.314
+    dimer 4o5 S>G                0.31
+    dimer b1 G>S                 0.06
+    dimer b1 S>G                 0.03
+    dimer b1 S>S                 4.22
+    dimer b5 S>G                 0.17
+    dimer bb G-S                 0.28
+    dimer bb S-S                 5.81
+    monomer G                    0.51
+    monomer S                   38.54
+    trimer                       0.33
+    unmodelled                  49.75
+    unmodelled dimer            18.89
+    unmodelled oligo 5-10        5.96
+    unmodelled tetramer          8.28
+    unmodelled trimer           16.62
+    unmodelled units if their x bonds were cut:
+      dimer 4o5 S>G              0.19
+      dimer b1 S>G               0.11
+      dimer b1 S>S               4.06
+      dimer b5 S>G               0.19
+      dimer bb G-S               0.28
+      dimer bb S-S               6.42
+      monomer G                  0.75
+      monomer S                 37.35
+      tetramer                   0.11
+      trimer                     0.29
