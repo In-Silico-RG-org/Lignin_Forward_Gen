@@ -11,6 +11,11 @@
       "orcid": "0000-0002-6907-4759"
     },
     {
+      "name": "Vargas-Vergara, Sebastián D.",
+      "affiliation": "Programa de Ingeniería Agroindustrial, Facultad de Ingeniería, Universidad de Sucre, Sincelejo, Colombia",
+      "orcid": "0000-0001-9292-7249"
+    },
+    {
       "name": "Combariza, Aldo F.",
       "affiliation": "Department of Biology and Chemistry, Universidad de Sucre, Sincelejo, Colombia",
       "orcid": "0000-0003-4837-7723"
@@ -28,5 +33,6 @@
     "computational chemistry"
   ],
   "language": "eng",
-  "notes": "Developed alongside the manuscript 'From monolignols to lignin structures: building lignin one radical coupling at a time'. Update related_identifiers with the article DOI once it is assigned."
+  "notes": "Developed alongside the manuscript 'From monolignols to lignin structures: building lignin one radical coupling at a time'. Update related_identifiers with the article DOI once it is assigned.",
+  "version": "1.2.0"
 }
