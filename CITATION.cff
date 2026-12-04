@@ -18,14 +18,14 @@ abstract: >-
   eleven further lignins are used for validation only. The linkage distribution
   emerges from the coupling rules and supply rather than being imposed as a target.
 authors:
-  - family-names: Combariza
-    given-names: Marianny Y.
-    orcid: "https://orcid.org/0000-0002-6907-4759"
-    affiliation: "School of Chemistry, Universidad Industrial de Santander, Bucaramanga, Colombia"
   - family-names: Vargas
     given-names: Sebastián D.
     orcid: "https://orcid.org/0000-0001-9292-7249"
     affiliation: "Programa de Ingeniería Agroindustrial, Facultad de Ingeniería, Universidad de Sucre, Sincelejo, Colombia"
+  - family-names: Combariza
+    given-names: Marianny Y.
+    orcid: "https://orcid.org/0000-0002-6907-4759"
+    affiliation: "School of Chemistry, Universidad Industrial de Santander, Bucaramanga, Colombia"
   - family-names: Combariza
     given-names: Aldo F.
     orcid: "https://orcid.org/0000-0003-4837-7723"

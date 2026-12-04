@@ -23,7 +23,7 @@ comparison with Lignin-KMC, the reference data and every result log of the paper
 
 ## Paper
 
-> M. Y. Combariza, W. M. Castro, S. D. Vargas and A. F. Combariza, *From monolignols to lignin structures: building lignin one radical coupling at a time* (submitted to
+> S. D. Vargas, M. Y. Combariza, W. M. Castro and A. F. Combariza, *From monolignols to lignin structures: building lignin one radical coupling at a time* (submitted to
 > *ACS Sustainable Chemistry & Engineering*).
 
 If you use this software, please cite the paper and the archived release (see
@@ -175,7 +175,7 @@ Please cite the paper and this software (`CITATION.cff`).
 
 ```bibtex
 @software{lignin_forward_gen,
-  author  = {Combariza, Marianny Y. and Vargas, Sebasti{\'a}n D. and Combariza, Aldo F.},
+  author  = {Vargas, Sebasti{\'a}n D. and Combariza, Marianny Y. and Combariza, Aldo F.},
   title   = {Lignin\_Forward\_Gen: a forward generator for
              lignin linkage distributions},
   year    = {2026},
