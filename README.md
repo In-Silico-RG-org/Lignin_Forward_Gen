@@ -181,7 +181,7 @@ Please cite the paper and this software (`CITATION.cff`).
              lignin linkage distributions},
   year    = {2026},
   url     = {https://github.com/In-Silico-RG/Lignin_Forward_Gen},
-  doi     = {[PENDIENTE: DOI of this release]}
+  doi     = {[PENDING: DOI of this release]}
 }
 ```
 
