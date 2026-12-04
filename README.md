@@ -175,7 +175,8 @@ Please cite the paper and this software (`CITATION.cff`).
 
 ```bibtex
 @software{lignin_forward_gen,
-  author  = {Vargas, Sebasti{\'a}n D. and Combariza, Marianny Y. and Combariza, Aldo F.},
+  author  = {Vargas, Sebasti{\'a}n D. and Combariza, Marianny Y. and
+             Castro, Wilson M. and Combariza, Aldo F.},
   title   = {Lignin\_Forward\_Gen: a forward generator for
              lignin linkage distributions},
   year    = {2026},

@@ -26,6 +26,10 @@ authors:
     given-names: Marianny Y.
     orcid: "https://orcid.org/0000-0002-6907-4759"
     affiliation: "School of Chemistry, Universidad Industrial de Santander, Bucaramanga, Colombia"
+  - family-names: Castro
+    given-names: Wilson M.
+    orcid: "https://orcid.org/0000-0001-7286-1262"
+    affiliation: "Facultad de Ingeniería de Industrias Alimentarias y Biotecnología, Universidad Nacional de Frontera, Sullana, Perú"
   - family-names: Combariza
     given-names: Aldo F.
     orcid: "https://orcid.org/0000-0003-4837-7723"
@@ -54,9 +58,15 @@ preferred-citation:
     From monolignols to lignin structures: building lignin one
     radical coupling at a time
   authors:
+    - family-names: Vargas
+      given-names: Sebastián D.
+      orcid: "https://orcid.org/0000-0001-9292-7249"
     - family-names: Combariza
       given-names: Marianny Y.
       orcid: "https://orcid.org/0000-0002-6907-4759"
+    - family-names: Castro
+      given-names: Wilson M.
+      orcid: "https://orcid.org/0000-0001-7286-1262"
     - family-names: Combariza
       given-names: Aldo F.
       orcid: "https://orcid.org/0000-0003-4837-7723"
